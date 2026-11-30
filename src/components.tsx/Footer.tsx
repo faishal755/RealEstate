@@ -13,7 +13,7 @@ export default function Footer() {
               <Building2 className="w-5 h-5" />
             </div>
             <span className="text-white font-bold text-lg tracking-tight">
-              Real<span className="text-green-600">State</span>
+              Real<span className="text-green-600">Estate</span>
             </span>
           </Link>
           <p className="text-xs text-slate-400 leading-relaxed">
