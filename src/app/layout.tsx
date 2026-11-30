@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     url: "/",
     title: " RealEstate - Verified Properties in India",
     description:
-      "Browse verified listings with up to 4 HD photos, 99acres-style filters, and book viewing appointments directly with owners.",
+      "Browse verified listings with up to 4 HD photos, and book viewing appointments directly with owners.",
     siteName: "RealEstate",
   },
   twitter: {

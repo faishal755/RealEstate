@@ -470,7 +470,7 @@ export default function NewPropertyPage() {
             </div>
           </div>
 
-          {/* SECTION 5: PHOTOS UPLOAD (MAX 4 SPECIFICATION) */}
+          {/* SECTION 5: PHOTOS UPLOAD (MAX 4) */}
           <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">

@@ -5,6 +5,7 @@ import { useSession } from "next-auth/react";
 import dynamic from "next/dynamic";
 import Nav from "@/components.tsx/Nav";
 import Footer from "@/components.tsx/Footer";
+import PlatformFeeCard from "@/components.tsx/PlatformFeeCard";
 import { formatINR } from "@/lib/formatPrice";
 import axios from "axios";
 import {
@@ -397,8 +398,11 @@ function PropertyDetailContent() {
             />
           </div>
 
-          {/* RIGHT 5 COLUMNS: SCHEDULE A VIEWING CARD (Matches Screenshot map.png) */}
+          {/* RIGHT 5 COLUMNS: SCHEDULE A VIEWING CARD  */}
           <div className="lg:col-span-5 space-y-6 lg:sticky lg:top-28">
+            {/* PLATFORM BROKERAGE FEE CARD (1% Sale / 10% Rent) */}
+            <PlatformFeeCard property={property} />
+
             <div className="bg-[#1a202c] text-white rounded-3xl p-6 sm:p-7 shadow-2xl border border-slate-800">
               {/* LISTED PRICE HEADER */}
               <div className="mb-4 pb-4 border-b border-slate-800">

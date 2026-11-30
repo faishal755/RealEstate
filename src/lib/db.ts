@@ -1,11 +1,12 @@
 import mongoose from "mongoose";
 import dns from "dns";
 
-// Set reliable public DNS to prevent Node querySrv EBADRESP errors on Windows
+// Set reliable public DNS and force IPv4 resolution to prevent Node ENOTFOUND / EBADRESP errors on Windows
 try {
+  dns.setDefaultResultOrder?.("ipv4first");
   dns.setServers(["8.8.8.8", "8.8.4.4"]);
 } catch (e) {
-  console.warn("Could not set custom DNS servers:", e);
+  console.warn("Could not set custom DNS configuration:", e);
 }
 
 const mongodbUrl = process.env.MONGODB_URI;

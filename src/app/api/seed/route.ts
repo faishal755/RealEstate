@@ -6,6 +6,12 @@ import Appointment from "@/models/appointment.model";
 import bcrypt from "bcryptjs";
 
 export async function GET(req: NextRequest) {
+   if (process.env.NODE_ENV === "production") {
+        return NextResponse.json(
+          { message: "Seeding is disabled in production." },
+          { status: 403 }
+        );
+      }
   try {
     await connectDb();
 
@@ -25,10 +31,9 @@ export async function GET(req: NextRequest) {
       await Appointment.deleteMany({});
     }
 
-    // Ensure Faishal Sheikh profile has mobile number
     let faishalUser = await User.findOne({ email: "faishalsheikh0@gmail.com" });
     if (faishalUser) {
-      faishalUser.mobileNumber = "9876543210";
+      faishalUser.mobileNumber = "8103390086";
       faishalUser.isEmailVerified = true;
       await faishalUser.save();
     }

@@ -146,10 +146,10 @@ export default function ContactPage() {
                       Headquarters
                     </p>
                     <p className="text-xs font-bold text-slate-900">
-                      Sapphire IQ RealEstate Technologies
+                      Raj RealEstate Technologies
                     </p>
                     <p className="text-xs text-slate-500 mt-0.5">
-                      Connaught Place / Dwarka, New Delhi, India 110001
+                      Geeta Bhawan/ Mandir Square, Indore, India 110001
                     </p>
                   </div>
                 </div>
@@ -165,10 +165,10 @@ export default function ContactPage() {
 
             {/* HEADQUARTERS MAP PREVIEW */}
             <PropertyMap
-              city="New Delhi"
-              locality="Connaught Place"
-              address="Sapphire IQ RealEstate HQ, New Delhi"
-              title="Sapphire IQ Head Office"
+              city="Indore"
+              locality="Geeta Bhawan"
+              address="Raj RealEstate HQ, "
+              title="Raj IQ Head Office"
               formattedPrice="HQ Office"
             />
           </div>

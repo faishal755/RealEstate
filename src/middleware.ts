@@ -15,15 +15,16 @@ export function middleware(req: NextRequest) {
     const isAppointmentRoute = pathname.startsWith("/api/appointments");
 
     // Differentiated rate limits
-    let maxAllowed = 60; // default 60 req/min for general APIs
+    let maxAllowed = 120; // 120 req/min for general APIs
     let bucket = "api";
 
     if (isAuthRoute) {
-      maxAllowed = 15; // 15 req/min for auth brute-force protection
+      maxAllowed = 30; // 30 req/min for auth
       bucket = "auth";
     } else if (isAppointmentRoute) {
-      maxAllowed = 10; // 10 req/min for appointment booking/status requests
-      bucket = "appointments";
+      // Generous limit for GET (dashboard loads) vs POST/PATCH
+      maxAllowed = req.method === "GET" ? 80 : 20;
+      bucket = req.method === "GET" ? "appointments-read" : "appointments-write";
     }
 
     const { isAllowed, resetTime, remaining } = checkRateLimit(

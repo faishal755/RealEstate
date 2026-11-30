@@ -28,11 +28,11 @@ export async function POST(req: NextRequest) {
 
     await sendMail(
       email,
-      "Sapphire IQ RealEstate - Password Reset Code",
+      "RealEstate - Password Reset Code",
       `<div style="font-family: Arial, sans-serif; padding: 20px; color: #111;">
         <h2>Password Reset Request</h2>
         <p>Hello ${user.name || "User"},</p>
-        <p>You requested a password reset for your Sapphire IQ RealEstate account.</p>
+        <p>You requested a password reset for your RealEstate account.</p>
         <p>Your password reset code is:</p>
         <h1 style="font-size: 32px; letter-spacing: 5px; color: #2563eb;">${resetToken}</h1>
         <p>This code will expire in 15 minutes. If you did not request this, please ignore this email.</p>

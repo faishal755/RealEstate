@@ -1,6 +1,7 @@
 import { auth } from "@/auth";
 import connectDb from "@/lib/db";
 import Property from "@/models/property.model";
+import User from "@/models/user.model";
 import { NextRequest, NextResponse } from "next/server";
 
 // GET /api/properties - Search & Filter Properties
@@ -92,6 +93,16 @@ export async function GET(req: NextRequest) {
       ];
     }
 
+    // 10. Fresh This Week Filter (properties created in past 7 days)
+    const isFresh =
+      searchParams.get("fresh") === "true" ||
+      searchParams.get("freshThisWeek") === "true";
+    const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
+
+    if (isFresh) {
+      query.createdAt = { $gte: sevenDaysAgo };
+    }
+
     // Sorting
     const sort = searchParams.get("sort") || "newest";
     let sortOption: any = { createdAt: -1 };
@@ -106,7 +117,7 @@ export async function GET(req: NextRequest) {
     const limit = Math.max(1, Math.min(50, parseInt(searchParams.get("limit") || "12")));
     const skip = (page - 1) * limit;
 
-    const [properties, total] = await Promise.all([
+    const [properties, total, freshCount] = await Promise.all([
       Property.find(query)
         .sort(sortOption)
         .skip(skip)
@@ -114,6 +125,7 @@ export async function GET(req: NextRequest) {
         .populate("owner", "name email mobileNumber")
         .lean(),
       Property.countDocuments(query),
+      Property.countDocuments({ createdAt: { $gte: sevenDaysAgo } }),
     ]);
 
     return NextResponse.json({
@@ -124,6 +136,7 @@ export async function GET(req: NextRequest) {
         total,
         totalPages: Math.ceil(total / limit),
       },
+      freshCount,
     });
   } catch (error: any) {
     return NextResponse.json(

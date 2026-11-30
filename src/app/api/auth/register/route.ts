@@ -16,7 +16,7 @@ export async function POST(req: NextRequest) {
       );
     }
     const otp = Math.floor(100000 + Math.random() * 900000).toString();
-    const otpExpiresAt = new Date(Date.now() + 60 * 1000);
+    const otpExpiresAt = new Date(Date.now() + 2 * 60 * 1000);
 
     if (password.length < 6) {
       return NextResponse.json(

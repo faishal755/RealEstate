@@ -20,9 +20,9 @@ import {
 } from "lucide-react";
 
 export const metadata = {
-  title: "About Us | Sapphire IQ RealEstate",
+  title: "About Us | RealEstate",
   description:
-    "Learn about Sapphire IQ RealEstate, India's modern real estate platform connecting home seekers directly with verified property owners.",
+    "Learn about  RealEstate, India's modern real estate platform connecting home seekers directly with verified property owners.",
 };
 
 const STATS = [
@@ -37,7 +37,7 @@ const CORE_VALUES = [
     icon: ShieldCheck,
     title: "100% Verified Listings",
     description:
-      "Every property listed on Sapphire IQ RealEstate undergoes verification to ensure genuine pricing, accurate specs, and direct owner contacts.",
+      "Every property listed on RealEstate undergoes verification to ensure genuine pricing, accurate specs, and direct owner contacts.",
   },
   {
     icon: CalendarCheck,
@@ -69,7 +69,7 @@ export default function AboutPage() {
         <section className="relative px-4 sm:px-6 max-w-5xl mx-auto text-center pt-8 pb-16">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-green-100 border border-green-200 text-green-800 text-xs font-semibold mb-6">
             <Building2 className="w-3.5 h-3.5" />
-            <span>About Sapphire IQ RealEstate</span>
+            <span>About RealEstate</span>
           </div>
 
           <h1 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
@@ -80,7 +80,7 @@ export default function AboutPage() {
           </h1>
 
           <p className="mt-4 text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
-            Sapphire IQ RealEstate was conceived to solve the disconnect in traditional
+            RealEstate was conceived to solve the disconnect in traditional
             property portals. By fusing modern full-stack engineering, interactive Leaflet
             mapping, and direct appointment scheduling, we give seekers and sellers total
             transparency.
@@ -157,7 +157,7 @@ export default function AboutPage() {
         <section className="max-w-6xl mx-auto px-4 sm:px-6 my-16">
           <div className="text-center max-w-2xl mx-auto mb-10">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
-              Why Choose Sapphire IQ RealEstate
+              Why Choose RealEstate
             </h2>
             <p className="text-xs sm:text-sm text-slate-500 mt-2">
               Engineered with modern standards to make your real estate journey transparent.

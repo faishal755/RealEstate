@@ -16,6 +16,7 @@ import {
   RefreshCw,
   Search,
   SlidersHorizontal,
+  Sparkles,
   X,
 } from "lucide-react";
 
@@ -36,6 +37,7 @@ function PropertiesContent() {
   const [minPrice, setMinPrice] = useState(searchParams.get("minPrice") || "");
   const [maxPrice, setMaxPrice] = useState(searchParams.get("maxPrice") || "");
   const [sort, setSort] = useState(searchParams.get("sort") || "newest");
+  const [fresh, setFresh] = useState(searchParams.get("fresh") === "true");
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
 
   const fetchProperties = async () => {
@@ -50,6 +52,7 @@ function PropertiesContent() {
       if (minPrice) params.set("minPrice", minPrice);
       if (maxPrice) params.set("maxPrice", maxPrice);
       if (sort) params.set("sort", sort);
+      if (searchParams.get("fresh") === "true") params.set("fresh", "true");
 
       const { data } = await axios.get(`/api/properties?${params.toString()}`);
       setProperties(data.properties || []);
@@ -62,6 +65,15 @@ function PropertiesContent() {
   };
 
   useEffect(() => {
+    setFresh(searchParams.get("fresh") === "true");
+    setSearch(searchParams.get("search") || "");
+    setCity(searchParams.get("city") || "");
+    setListingType(searchParams.get("listingType") || "");
+    setPropertyType(searchParams.get("propertyType") || "");
+    setBhk(searchParams.get("bhk") || "");
+    setMinPrice(searchParams.get("minPrice") || "");
+    setMaxPrice(searchParams.get("maxPrice") || "");
+    setSort(searchParams.get("sort") || "newest");
     fetchProperties();
   }, [searchParams]);
 
@@ -76,6 +88,7 @@ function PropertiesContent() {
     if (minPrice) params.set("minPrice", minPrice);
     if (maxPrice) params.set("maxPrice", maxPrice);
     if (sort) params.set("sort", sort);
+    if (fresh) params.set("fresh", "true");
 
     router.push(`/properties?${params.toString()}`);
     setMobileFilterOpen(false);
@@ -90,6 +103,7 @@ function PropertiesContent() {
     setMinPrice("");
     setMaxPrice("");
     setSort("newest");
+    setFresh(false);
     router.push("/properties");
   };
 
@@ -281,6 +295,41 @@ function PropertiesContent() {
 
           {/* PROPERTY CARDS GRID */}
           <main className="lg:col-span-3">
+            {/* Active Fresh Filter Banner */}
+            {fresh && (
+              <div className="mb-5 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-between gap-3 text-emerald-950 shadow-sm animate-fade-in">
+                <div className="flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-sm font-bold shadow-md shadow-emerald-600/20 shrink-0">
+                    <Sparkles className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <h4 className="text-xs sm:text-sm font-bold text-emerald-950 flex items-center gap-2">
+                      <span>Fresh This Week</span>
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-200/60 text-emerald-800">
+                        Past 7 Days
+                      </span>
+                    </h4>
+                    <p className="text-[11px] sm:text-xs text-emerald-700 mt-0.5">
+                      Showing {properties.length} newly listed {properties.length === 1 ? "home" : "homes"} added this week, sorted by newest first.
+                    </p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setFresh(false);
+                    const params = new URLSearchParams(searchParams.toString());
+                    params.delete("fresh");
+                    router.push(`/properties?${params.toString()}`);
+                  }}
+                  className="px-3 py-1.5 rounded-xl bg-white hover:bg-emerald-100 text-emerald-800 text-xs font-semibold border border-emerald-200 transition shrink-0 flex items-center gap-1 shadow-sm"
+                >
+                  <X className="w-3.5 h-3.5" />
+                  <span className="hidden sm:inline">Clear Filter</span>
+                </button>
+              </div>
+            )}
+
             {/* Results Counter */}
             <div className="mb-4 flex items-center justify-between text-xs text-slate-500">
               <span>

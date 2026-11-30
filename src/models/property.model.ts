@@ -70,7 +70,7 @@ import mongoose, { Schema, Document, Model, Types } from 'mongoose';
       { timestamps: true }
     );
 
-    // Indexes for fast 99acres-style filtering
+    
     PropertySchema.index({ city: 1, locality: 1, price: 1 });
     PropertySchema.index({ propertyType: 1, bhk: 1 });      
 

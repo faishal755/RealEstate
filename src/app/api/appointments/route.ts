@@ -2,6 +2,7 @@ import { auth } from "@/auth";
 import connectDb from "@/lib/db";
 import Appointment from "@/models/appointment.model";
 import Property from "@/models/property.model";
+import User from "@/models/user.model";
 import { NextRequest, NextResponse } from "next/server";
 
 // GET /api/appointments - Fetch user's booked appointments or received inquiries

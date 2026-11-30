@@ -79,8 +79,8 @@ export default function Nav() {
               <Building2 className="w-5 h-5 text-white" />
             </div>
             <div className="flex flex-col">
-              <span className="font-bold text-base tracking-tight flex items-center gap-1.5">
-                Real<span className="text-green-400">State</span>
+              <span className="font-bold text-green-500 tracking-tight flex items-center gap-1.5">
+                RealEstate
               </span>
               <span className="text-[10px] text-black-400 tracking-wider uppercase font-semibold">
                 Urban Living
