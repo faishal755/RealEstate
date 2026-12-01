@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   authors: [{ name: "Faishal Raj Sheikh" }],
   creator: "Student Project",
   metadataBase: new URL(
-    process.env.NEXTAUTH_URL || "https://realestate.vercel.app"
+    process.env.NEXTAUTH_URL || "https://real-estate-phi-sable.vercel.app"
   ),
   openGraph: {
     type: "website",
