@@ -2,6 +2,7 @@ import { auth } from "@/auth";
 import connectDb from "@/lib/db";
 import Appointment from "@/models/appointment.model";
 import Property from "@/models/property.model";
+import User from "@/models/user.model";
 import { NextRequest, NextResponse } from "next/server";
 
 interface RouteParams {
@@ -31,7 +32,10 @@ export async function PATCH(req: NextRequest, { params }: RouteParams) {
 
     await connectDb();
 
-    const appointment = await Appointment.findById(id).populate("property");
+    const appointment = await Appointment.findById(id).populate({
+      path: "property",
+      model: Property,
+    });
     if (!appointment) {
       return NextResponse.json(
         { message: "Appointment not found." },
@@ -83,8 +87,8 @@ export async function GET(req: NextRequest, { params }: RouteParams) {
     await connectDb();
 
     const appointment = await Appointment.findById(id)
-      .populate("property")
-      .populate("user", "name email mobileNumber");
+      .populate({ path: "property", model: Property })
+      .populate({ path: "user", select: "name email mobileNumber", model: User });
 
     if (!appointment) {
       return NextResponse.json(

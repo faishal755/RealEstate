@@ -1,6 +1,7 @@
 import { auth } from "@/auth";
 import connectDb from "@/lib/db";
 import Property from "@/models/property.model";
+import User from "@/models/user.model";
 import Payment, { PartyRole } from "@/models/payment.model";
 import { calculatePlatformFee, getRazorpayInstance } from "@/lib/razorpay";
 import { NextRequest, NextResponse } from "next/server";
@@ -38,10 +39,11 @@ export async function POST(req: NextRequest) {
 
     await connectDb();
 
-    const property = await Property.findById(propertyId).populate(
-      "owner",
-      "name email mobileNumber"
-    );
+    const property = await Property.findById(propertyId).populate({
+      path: "owner",
+      select: "name email mobileNumber",
+      model: User,
+    });
 
     if (!property) {
       return NextResponse.json(

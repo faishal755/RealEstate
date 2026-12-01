@@ -49,7 +49,7 @@ export async function GET(req: NextRequest) {
       let allPropertyPayments: any[] = [];
       if (isOwner) {
         allPropertyPayments = await Payment.find(query)
-          .populate("user", "name email mobileNumber")
+          .populate({ path: "user", select: "name email mobileNumber", model: User })
           .sort({ createdAt: -1 });
       }
 
@@ -73,8 +73,12 @@ export async function GET(req: NextRequest) {
         status: "completed",
         user: { $ne: session.user.id },
       })
-        .populate("user", "name email mobileNumber")
-        .populate("property", "title city price listingType images")
+        .populate({ path: "user", select: "name email mobileNumber", model: User })
+        .populate({
+          path: "property",
+          select: "title city price listingType images",
+          model: Property,
+        })
         .sort({ createdAt: -1 });
 
       return NextResponse.json({ payments: receivedPayments }, { status: 200 });
@@ -84,7 +88,11 @@ export async function GET(req: NextRequest) {
     const myPayments = await Payment.find({
       user: session.user.id,
     })
-      .populate("property", "title city price listingType images address")
+      .populate({
+        path: "property",
+        select: "title city price listingType images address",
+        model: Property,
+      })
       .sort({ createdAt: -1 });
 
     return NextResponse.json({ payments: myPayments }, { status: 200 });

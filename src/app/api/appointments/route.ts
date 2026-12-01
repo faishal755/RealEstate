@@ -28,8 +28,12 @@ export async function GET(req: NextRequest) {
 
       // Find all appointments for these properties
       const appointments = await Appointment.find({ property: { $in: propertyIds } })
-        .populate("property", "title city locality price images listingType propertyType")
-        .populate("user", "name email mobileNumber")
+        .populate({
+          path: "property",
+          select: "title city locality price images listingType propertyType",
+          model: Property,
+        })
+        .populate({ path: "user", select: "name email mobileNumber", model: User })
         .sort({ visitDate: 1, createdAt: -1 })
         .lean();
 
@@ -38,7 +42,11 @@ export async function GET(req: NextRequest) {
 
     // Default: "my" booked appointments
     const appointments = await Appointment.find({ user: session.user.id })
-      .populate("property", "title city locality price images listingType propertyType owner")
+      .populate({
+        path: "property",
+        select: "title city locality price images listingType propertyType owner",
+        model: Property,
+      })
       .sort({ visitDate: 1, createdAt: -1 })
       .lean();
 

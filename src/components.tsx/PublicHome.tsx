@@ -71,7 +71,7 @@ export default function PublicHome() {
     <div className="w-full min-h-screen bg-slate-50 flex flex-col">
       {/* HERO SECTION - RECREATED SAME AS ss.png */}
       <section className="pt-24 sm:pt-28 pb-10 sm:pb-14 px-3 sm:px-6 lg:px-8 max-w-[1400px] mx-auto w-full">
-        <div className="relative w-full rounded-[28px] sm:rounded-[36px] overflow-hidden bg-[#0c1e17] min-h-[580px] lg:min-h-[640px] shadow-2xl flex items-center border border-emerald-950/40">
+        <div className="relative w-full rounded-[28px] sm:rounded-[36px] overflow-hidden bg-[#0c1e17] min-h-[580px] lg:min-h-[640px] shadow-2xl flex flex-col justify-center border border-emerald-950/40">
           
           {/* Villa Background Image */}
           <div
@@ -88,7 +88,7 @@ export default function PublicHome() {
           <div className="absolute inset-0 bg-gradient-to-t from-[#0c1e17] via-transparent to-transparent lg:hidden pointer-events-none" />
 
           {/* Foreground Hero Content */}
-          <div className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 py-12 sm:py-16">
+          <div className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 pt-10 pb-6 sm:pt-14 sm:pb-8 lg:py-16">
             <div className="max-w-xl">
               
               {/* Badge: SMARTER PROPERTY DISCOVERY */}
@@ -193,31 +193,35 @@ export default function PublicHome() {
           </div>
 
           {/* Interactive 'Fresh This Week' Badge (Clickable link to /properties?fresh=true) */}
-          <Link
-            href="/properties?fresh=true"
-            title="Explore homes listed fresh this week"
-            className="absolute bottom-5 sm:bottom-8 right-5 sm:right-10 z-20 flex items-center gap-3 sm:gap-3.5 bg-white/95 hover:bg-white backdrop-blur-md px-4 sm:px-5 py-2.5 sm:py-3 rounded-2xl shadow-2xl border border-white/60 text-slate-900 transition-all hover:scale-105 active:scale-95 group cursor-pointer"
-          >
-            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center group-hover:bg-emerald-600 group-hover:text-white transition-colors shrink-0">
-              <Home className="w-4 h-4" />
-            </div>
-            <div className="flex flex-col text-left">
-              <span className="text-[10px] tracking-widest uppercase font-bold text-slate-400 group-hover:text-emerald-700 transition-colors">
-                Fresh this week
-              </span>
-              <span
-                style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-                className="text-xs sm:text-sm lg:text-base font-bold text-slate-900"
-              >
-                {freshCount !== null
-                  ? `${freshCount} new ${freshCount === 1 ? "home" : "homes"}`
-                  : "Loading..."}
-              </span>
-            </div>
-            <div className="text-slate-300 group-hover:text-emerald-600 group-hover:translate-x-0.5 transition-all ml-0.5">
-              <ChevronRight className="w-4 h-4" />
-            </div>
-          </Link>
+          <div className="relative z-20 px-6 sm:px-10 pb-10 sm:pb-12 lg:static lg:p-0">
+            <Link
+              href="/properties?fresh=true"
+              title="Explore homes listed fresh this week"
+              className="lg:absolute lg:bottom-8 lg:right-10 lg:z-20 flex items-center justify-between sm:justify-start gap-3 sm:gap-3.5 w-full sm:w-fit sm:ml-auto bg-white/95 hover:bg-white backdrop-blur-md px-4 sm:px-5 py-2.5 sm:py-3 rounded-2xl shadow-2xl border border-white/60 text-slate-900 transition-all hover:scale-[1.02] lg:hover:scale-105 active:scale-95 group cursor-pointer"
+            >
+              <div className="flex items-center gap-3 sm:gap-3.5 min-w-0">
+                <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center group-hover:bg-emerald-600 group-hover:text-white transition-colors shrink-0">
+                  <Home className="w-4 h-4" />
+                </div>
+                <div className="flex flex-col text-left min-w-0">
+                  <span className="text-[10px] tracking-widest uppercase font-bold text-slate-400 group-hover:text-emerald-700 transition-colors truncate">
+                    Fresh this week
+                  </span>
+                  <span
+                    style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+                    className="text-xs sm:text-sm lg:text-base font-bold text-slate-900 truncate"
+                  >
+                    {freshCount !== null
+                      ? `${freshCount} new ${freshCount === 1 ? "home" : "homes"}`
+                      : "Loading..."}
+                  </span>
+                </div>
+              </div>
+              <div className="text-slate-300 group-hover:text-emerald-600 group-hover:translate-x-0.5 transition-all ml-0.5 shrink-0">
+                <ChevronRight className="w-4 h-4" />
+              </div>
+            </Link>
+          </div>
 
         </div>
       </section>

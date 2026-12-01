@@ -14,14 +14,17 @@ export async function GET(req: NextRequest) {
     const query: any = {};
 
     // 1. City & Locality filters (Case-insensitive)
+    const escapeRegex = (val: string) =>
+      val.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
     const city = searchParams.get("city");
     if (city && city.trim()) {
-      query.city = { $regex: new RegExp(city.trim(), "i") };
+      query.city = { $regex: new RegExp(escapeRegex(city.trim()), "i") };
     }
 
     const locality = searchParams.get("locality");
     if (locality && locality.trim()) {
-      query.locality = { $regex: new RegExp(locality.trim(), "i") };
+      query.locality = { $regex: new RegExp(escapeRegex(locality.trim()), "i") };
     }
 
     // 2. Property Type (apartment, villa, plot, commercial)
@@ -83,7 +86,7 @@ export async function GET(req: NextRequest) {
     // 9. Full Text Search
     const search = searchParams.get("search");
     if (search && search.trim()) {
-      const regex = new RegExp(search.trim(), "i");
+      const regex = new RegExp(escapeRegex(search.trim()), "i");
       query.$or = [
         { title: regex },
         { description: regex },
@@ -113,8 +116,11 @@ export async function GET(req: NextRequest) {
     }
 
     // Pagination
-    const page = Math.max(1, parseInt(searchParams.get("page") || "1"));
-    const limit = Math.max(1, Math.min(50, parseInt(searchParams.get("limit") || "12")));
+    const page = Math.max(1, parseInt(searchParams.get("page") || "1", 10) || 1);
+    const limit = Math.max(
+      1,
+      Math.min(50, parseInt(searchParams.get("limit") || "12", 10) || 12)
+    );
     const skip = (page - 1) * limit;
 
     const [properties, total, freshCount] = await Promise.all([
@@ -122,7 +128,7 @@ export async function GET(req: NextRequest) {
         .sort(sortOption)
         .skip(skip)
         .limit(limit)
-        .populate("owner", "name email mobileNumber")
+        .populate({ path: "owner", select: "name email mobileNumber", model: User })
         .lean(),
       Property.countDocuments(query),
       Property.countDocuments({ createdAt: { $gte: sevenDaysAgo } }),

@@ -1,6 +1,7 @@
 import { auth } from "@/auth";
 import connectDb from "@/lib/db";
 import Property from "@/models/property.model";
+import User from "@/models/user.model";
 import { NextRequest, NextResponse } from "next/server";
 
 interface RouteParams {
@@ -13,10 +14,11 @@ export async function GET(req: NextRequest, { params }: RouteParams) {
     const { id } = await params;
     await connectDb();
 
-    const property = await Property.findById(id).populate(
-      "owner",
-      "name email mobileNumber"
-    );
+    const property = await Property.findById(id).populate({
+      path: "owner",
+      select: "name email mobileNumber",
+      model: User,
+    });
 
     if (!property) {
       return NextResponse.json(

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import connectDb from "@/lib/db";
 import Property from "@/models/property.model";
+import User from "@/models/user.model";
 
 export interface AISearchResult {
   _id: string;
@@ -192,7 +193,7 @@ export async function POST(req: NextRequest) {
 
     // 2. Fetch all user-uploaded properties from database
     const dbProperties = await Property.find({})
-      .populate("owner", "name email mobileNumber")
+      .populate({ path: "owner", select: "name email mobileNumber", model: User })
       .sort({ createdAt: -1 })
       .lean();
 

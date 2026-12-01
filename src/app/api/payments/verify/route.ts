@@ -2,6 +2,7 @@ import { auth } from "@/auth";
 import connectDb from "@/lib/db";
 import Payment from "@/models/payment.model";
 import Property from "@/models/property.model";
+import User from "@/models/user.model";
 import { verifyRazorpaySignature } from "@/lib/razorpay";
 import { sendMail } from "@/lib/sendMail";
 import { formatINR } from "@/lib/formatPrice";
@@ -68,10 +69,11 @@ export async function POST(req: NextRequest) {
       },
       { new: true }
     )
-      .populate("user", "name email")
+      .populate({ path: "user", select: "name email", model: User })
       .populate({
         path: "property",
-        populate: { path: "owner", select: "name email mobileNumber" },
+        model: Property,
+        populate: { path: "owner", select: "name email mobileNumber", model: User },
       });
 
     if (!payment) {

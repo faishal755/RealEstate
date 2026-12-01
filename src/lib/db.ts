@@ -2,17 +2,13 @@ import mongoose from "mongoose";
 import dns from "dns";
 
 // Set reliable public DNS and force IPv4 resolution to prevent Node ENOTFOUND / EBADRESP errors on Windows
-try {
-  dns.setDefaultResultOrder?.("ipv4first");
-  dns.setServers(["8.8.8.8", "8.8.4.4"]);
-} catch (e) {
-  console.warn("Could not set custom DNS configuration:", e);
-}
-
-const mongodbUrl = process.env.MONGODB_URI;
-
-if (!mongodbUrl) {
-  throw new Error("db url not found");
+if (process.platform === "win32") {
+  try {
+    dns.setDefaultResultOrder?.("ipv4first");
+    dns.setServers(["8.8.8.8", "8.8.4.4"]);
+  } catch (e) {
+    console.warn("Could not set custom DNS configuration:", e);
+  }
 }
 
 let cached = global.mongooseConn;
@@ -21,11 +17,18 @@ if (!cached) {
 }
 
 const connectDb = async () => {
+  const mongodbUrl = process.env.MONGODB_URI;
+  if (!mongodbUrl) {
+    throw new Error("MONGODB_URI environment variable is not defined");
+  }
+
   if (cached.conn) {
     return cached.conn;
   }
   if (!cached.promise) {
-    cached.promise = mongoose.connect(mongodbUrl).then((c) => c.connection);
+    cached.promise = mongoose
+      .connect(mongodbUrl, { serverSelectionTimeoutMS: 10000 })
+      .then((c) => c.connection);
   }
 
   try {
