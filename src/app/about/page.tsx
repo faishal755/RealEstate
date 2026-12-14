@@ -65,7 +65,6 @@ export default function AboutPage() {
       <Nav />
 
       <main className="flex-1 pt-28 pb-20">
-        {/* HERO SECTION */}
         <section className="relative px-4 sm:px-6 max-w-5xl mx-auto text-center pt-8 pb-16">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-green-100 border border-green-200 text-green-800 text-xs font-semibold mb-6">
             <Building2 className="w-3.5 h-3.5" />
@@ -86,7 +85,6 @@ export default function AboutPage() {
             transparency.
           </p>
 
-          {/* STATS STRIP */}
           <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
             {STATS.map((s, idx) => (
               <div
@@ -104,7 +102,6 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* MISSION & VISION */}
         <section className="max-w-6xl mx-auto px-4 sm:px-6 my-10">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center bg-white rounded-3xl border border-slate-200 p-8 sm:p-12 shadow-sm">
             <div className="space-y-4">
@@ -153,7 +150,6 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* CORE VALUES */}
         <section className="max-w-6xl mx-auto px-4 sm:px-6 my-16">
           <div className="text-center max-w-2xl mx-auto mb-10">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
@@ -189,7 +185,6 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* CTA STRIP */}
         <section className="max-w-5xl mx-auto px-4 sm:px-6 mt-16">
           <div className="rounded-3xl bg-gradient-to-r from-green-900 via-green-800 to-emerald-900 text-white p-8 sm:p-12 text-center shadow-xl relative overflow-hidden">
             <div className="relative z-10 max-w-2xl mx-auto">

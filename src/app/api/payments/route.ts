@@ -5,7 +5,6 @@ import Property from "@/models/property.model";
 import User from "@/models/user.model";
 import { NextRequest, NextResponse } from "next/server";
 
-// GET /api/payments - Fetch user's payments or check status for a property
 export async function GET(req: NextRequest) {
   try {
     const session = await auth();
@@ -18,12 +17,11 @@ export async function GET(req: NextRequest) {
 
     const { searchParams } = new URL(req.url);
     const propertyId = searchParams.get("propertyId");
-    const role = searchParams.get("role"); // optional: buyer, seller, tenant, landlord
-    const type = searchParams.get("type"); // "my" or "received"
+    const role = searchParams.get("role");
+    const type = searchParams.get("type");
 
     await connectDb();
 
-    // Case 1: Check payment status for a specific property
     if (propertyId) {
       const query: any = {
         property: propertyId,
@@ -34,13 +32,11 @@ export async function GET(req: NextRequest) {
         query.partyRole = role;
       }
 
-      // Check payments made by current user for this property
       const myPayments = await Payment.find({
         ...query,
         user: session.user.id,
       }).sort({ createdAt: -1 });
 
-      // Check if user is owner of the property
       const property = await Property.findById(propertyId);
       const isOwner =
         property?.owner?.toString() === session.user.id ||
@@ -63,7 +59,6 @@ export async function GET(req: NextRequest) {
       );
     }
 
-    // Case 2: Fetch received payments (for properties owned by this user)
     if (type === "received") {
       const myOwnedProps = await Property.find({ owner: session.user.id }).select("_id");
       const propIds = myOwnedProps.map((p) => p._id);
@@ -84,7 +79,6 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ payments: receivedPayments }, { status: 200 });
     }
 
-    // Case 3: Fetch all payments made by current user
     const myPayments = await Payment.find({
       user: session.user.id,
     })

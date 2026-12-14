@@ -1,9 +1,6 @@
 import Razorpay from "razorpay";
 import crypto from "crypto";
 
-/**
- * Initializes and returns a Razorpay client instance.
- */
 export function getRazorpayInstance(): Razorpay {
   const key_id = process.env.RAZORPAY_KEY_ID;
   const key_secret = process.env.RAZORPAY_KEY_SECRET;
@@ -20,11 +17,6 @@ export function getRazorpayInstance(): Razorpay {
   });
 }
 
-/**
- * Calculates platform brokerage / service fee according to business policy:
- * - Sale: 1% from both buyer and seller
- * - Rent: 10% (of 1-month rent) from both tenant and landlord
- */
 export function calculatePlatformFee(
   price: number,
   listingType: "sale" | "rent"
@@ -32,21 +24,16 @@ export function calculatePlatformFee(
   const safePrice = Math.max(0, Number(price) || 0);
 
   if (listingType === "rent") {
-    // 5% of monthly rental value
     const feePercentage = 5;
     const feeAmount = Math.max(1, Math.round(safePrice * 0.5));
     return { feePercentage, feeAmount };
   } else {
-    // 1/2% of total property sale price
     const feePercentage = 0.5;
     const feeAmount = Math.max(1, Math.round(safePrice * 0.05));
     return { feePercentage, feeAmount };
   }
 }
 
-/**
- * Verifies the Razorpay payment signature using HMAC SHA-256.
- */
 export function verifyRazorpaySignature({
   orderId,
   paymentId,

@@ -23,7 +23,6 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  // Production Security Headers (Helmet & CORS Equivalent)
   async headers() {
     return [
       {

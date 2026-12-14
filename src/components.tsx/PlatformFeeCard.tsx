@@ -35,9 +35,6 @@ export default function PlatformFeeCard({ property, onPaymentSuccess }: Platform
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [showReceiptModal, setShowReceiptModal] = useState(false);
 
-  // Determine user's role:
-  // If property owner: seller (sale) or landlord (rent)
-  // Otherwise: buyer (sale) or tenant (rent)
   const isOwner =
     Boolean(session?.user?.id) &&
     (property?.owner?._id === session?.user?.id ||
@@ -53,9 +50,6 @@ export default function PlatformFeeCard({ property, onPaymentSuccess }: Platform
     ? "buyer"
     : "tenant";
 
-  // Fee Calculation:
-  // Sale: 1% from both buyer and seller
-  // Rent: 10% from both tenant and landlord
   const feePercentage = isSale ? 1 : 10;
   const rawPrice = Number(property?.price) || 0;
   const calculatedFee = Math.max(
@@ -63,7 +57,6 @@ export default function PlatformFeeCard({ property, onPaymentSuccess }: Platform
     Math.round(rawPrice * (isSale ? 0.01 : 0.1))
   );
 
-  // Check if current user has already paid for this property
   const fetchPaymentStatus = async () => {
     if (!session?.user?.id || !property?._id) {
       setCheckingStatus(false);
@@ -95,7 +88,6 @@ export default function PlatformFeeCard({ property, onPaymentSuccess }: Platform
     }
   }, [property?._id, session?.user?.id, partyRole]);
 
-  // Initiate Razorpay Checkout Flow
   const handlePay = async () => {
     setErrorMsg("");
 
@@ -107,13 +99,12 @@ export default function PlatformFeeCard({ property, onPaymentSuccess }: Platform
     try {
       setLoading(true);
 
-      // 1. Create order on server
       const { data } = await axios.post("/api/payments/create-order", {
         propertyId: property._id,
         partyRole,
       });
 
-      // Demo / Sandbox mode fallback when test API keys are placeholders
+      // fallback for local/demo mode when razorpay keys aren't set
       if (data.isDemoMode) {
         const verifyRes = await axios.post("/api/payments/verify", {
           razorpayOrderId: data.orderId,
@@ -131,7 +122,6 @@ export default function PlatformFeeCard({ property, onPaymentSuccess }: Platform
         return;
       }
 
-      // 2. Ensure Razorpay SDK is loaded
       const scriptLoaded = await loadRazorpay();
       if (!scriptLoaded) {
         setErrorMsg("Failed to load Razorpay SDK. Please check your internet connection.");
@@ -139,7 +129,6 @@ export default function PlatformFeeCard({ property, onPaymentSuccess }: Platform
         return;
       }
 
-      // 3. Configure Razorpay Checkout options
       const options = {
         key: data.keyId,
         amount: data.amount,
@@ -212,7 +201,6 @@ export default function PlatformFeeCard({ property, onPaymentSuccess }: Platform
   return (
     <>
       <div className="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm overflow-hidden relative">
-        {/* TOP BADGE */}
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2">
             <div className="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center font-bold text-xs border border-emerald-100">
@@ -245,7 +233,6 @@ export default function PlatformFeeCard({ property, onPaymentSuccess }: Platform
           </span>
         </div>
 
-        {/* PRICING BREAKDOWN CARD */}
         <div className="bg-slate-50 rounded-2xl p-4 border border-slate-100 space-y-2.5 text-xs text-slate-600 mb-4">
           <div className="flex justify-between items-center">
             <span>{isSale ? "Property Sale Price:" : "Monthly Rent:"}</span>
@@ -271,7 +258,6 @@ export default function PlatformFeeCard({ property, onPaymentSuccess }: Platform
           </div>
         </div>
 
-        {/* ERROR NOTIFICATION */}
         {errorMsg && (
           <div className="mb-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-start gap-2">
             <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
@@ -282,7 +268,6 @@ export default function PlatformFeeCard({ property, onPaymentSuccess }: Platform
           </div>
         )}
 
-        {/* PAID STATE VS ACTION BUTTON */}
         {hasPaid ? (
           <div className="space-y-3">
             <div className="p-3.5 rounded-2xl bg-green-50 border border-green-200 text-green-800 text-xs flex items-center justify-between">
@@ -329,7 +314,6 @@ export default function PlatformFeeCard({ property, onPaymentSuccess }: Platform
               )}
             </button>
 
-            {/* PAYMENT LOGOS & POLICY TEXT */}
             <div className="flex items-center justify-between text-[11px] text-slate-400 pt-1 px-1">
               <span className="flex items-center gap-1">
                 <ShieldCheck className="w-3.5 h-3.5 text-green-600" />
@@ -340,7 +324,6 @@ export default function PlatformFeeCard({ property, onPaymentSuccess }: Platform
           </div>
         )}
 
-        {/* POLICY FOOTNOTE */}
         <p className="mt-4 text-[11px] text-slate-400 text-center leading-relaxed">
           {isSale
             ? "1% nominal platform charge is collected from both buyer & seller on property sale deals."
@@ -348,10 +331,8 @@ export default function PlatformFeeCard({ property, onPaymentSuccess }: Platform
         </p>
       </div>
 
-      {/* LOGIN MODAL PROMPT IF NOT LOGGED IN */}
       <AuthModel open={authModalOpen} onClose={() => setAuthModalOpen(false)} />
 
-      {/* RECEIPT MODAL */}
       <ReceiptModal
         isOpen={showReceiptModal}
         onClose={() => setShowReceiptModal(false)}

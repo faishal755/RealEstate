@@ -2,12 +2,12 @@ import mongoose, { Schema, Document, Model, Types } from 'mongoose';
 
     export interface IAppointment extends Document {
       property: Types.ObjectId;
-      user?: Types.ObjectId; // Optional: set if user is logged in
-      guestName?: string;     // Required if user is guest
+      user?: Types.ObjectId;
+      guestName?: string;
       guestEmail?: string;
-      guestPhone?: string;    // 10-digit mobile number
+      guestPhone?: string;
       visitDate: Date;
-      timeSlot: string;       // e.g. "10:00 AM - 01:00 PM" or "02:00 PM - 06:00 PM"
+      timeSlot: string;
       status: 'pending' | 'confirmed' | 'cancelled';
       notes?: string;
       createdAt: Date;

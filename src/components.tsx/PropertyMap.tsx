@@ -11,7 +11,6 @@ interface PropertyMapProps {
   formattedPrice?: string;
 }
 
-// Preset coordinates for major Indian cities and hubs
 const CITY_COORDINATES: Record<string, [number, number]> = {
   delhi: [28.6139, 77.209],
   "new delhi": [28.6139, 77.209],
@@ -43,17 +42,15 @@ function getCoordinates(city: string, locality: string): [number, number] {
   const normLoc = (locality || "").toLowerCase().trim();
   const normCity = (city || "").toLowerCase().trim();
 
-  // Check locality first
   for (const [key, coords] of Object.entries(CITY_COORDINATES)) {
     if (normLoc.includes(key)) return coords;
   }
 
-  // Check city
   for (const [key, coords] of Object.entries(CITY_COORDINATES)) {
     if (normCity.includes(key)) return coords;
   }
 
-  // Default fallback: New Delhi (matching the design screenshot)
+  // fallback to New Delhi if city isn't in the list
   return [28.6139, 77.209];
 }
 
@@ -63,7 +60,7 @@ function calculateDistanceKm(
   lat2: number,
   lon2: number
 ): number {
-  const R = 6371; // Earth radius in km
+  const R = 6371;
   const dLat = ((lat2 - lat1) * Math.PI) / 180;
   const dLon = ((lon2 - lon1) * Math.PI) / 180;
   const a =
@@ -105,7 +102,6 @@ export default function PropertyMap({
     async function initMap() {
       if (!mapContainerRef.current) return;
 
-      // Clean up previous instance if any
       if (mapInstanceRef.current) {
         mapInstanceRef.current.remove();
         mapInstanceRef.current = null;
@@ -115,21 +111,18 @@ export default function PropertyMap({
         const L = (await import("leaflet")).default;
         if (!isMounted || !mapContainerRef.current) return;
 
-        // Initialize Leaflet Map
         const map = L.map(mapContainerRef.current, {
           center: propertyCoords,
           zoom: 14,
           scrollWheelZoom: false,
         });
 
-        // Add OpenStreetMap Tile Layer
         L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
           attribution:
             '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
           maxZoom: 19,
         }).addTo(map);
 
-        // Custom styled SVG pin for the property
         const propertyPinIcon = L.divIcon({
           className: "custom-property-pin",
           html: `
@@ -146,10 +139,8 @@ export default function PropertyMap({
           popupAnchor: [0, -32],
         });
 
-        // Property Marker
         const marker = L.marker(propertyCoords, { icon: propertyPinIcon }).addTo(map);
 
-        // Popup with property details
         marker.bindPopup(`
           <div style="font-family: inherit; font-size: 12px; min-width: 160px; padding: 4px;">
             <p style="font-weight: 800; font-size: 13px; margin: 0 0 4px 0; color: #0f172a;">${title || locality || "Property"}</p>
@@ -159,7 +150,6 @@ export default function PropertyMap({
           </div>
         `);
 
-        // Add a gentle circle radius highlighting the area
         L.circle(propertyCoords, {
           color: "#059669",
           fillColor: "#10b981",
@@ -186,7 +176,6 @@ export default function PropertyMap({
     };
   }, [city, locality]);
 
-  // Handle Geolocation Access (User's location)
   const handleLocateUser = async () => {
     if (!navigator.geolocation) {
       setLocationStatus("Geolocation is not supported by your browser.");
@@ -211,12 +200,10 @@ export default function PropertyMap({
         const map = mapInstanceRef.current;
         if (!map) return;
 
-        // Remove old user marker if present
         if (userMarkerRef.current) {
           map.removeLayer(userMarkerRef.current);
         }
 
-        // Add User Location Marker
         const userIcon = L.divIcon({
           className: "custom-user-pin",
           html: `
@@ -236,7 +223,6 @@ export default function PropertyMap({
 
         userMarkerRef.current = userMarker;
 
-        // Fit map bounds to show both user and property
         const bounds = L.latLngBounds([
           [userLat, userLon],
           [propLat, propLon],
@@ -254,13 +240,11 @@ export default function PropertyMap({
 
   return (
     <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm">
-      {/* SECTION HEADER: | Location */}
       <div className="flex items-center gap-2 mb-4">
         <span className="w-1.5 h-5 bg-green-700 rounded-full inline-block" />
         <h2 className="text-lg font-extrabold text-slate-900 tracking-tight">Location</h2>
       </div>
 
-      {/* LOCATION INFO BAR */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-slate-50 border border-slate-100 mb-4">
         <div className="flex items-start gap-3">
           <div className="w-10 h-10 rounded-xl bg-green-100 text-green-700 flex items-center justify-center shrink-0 mt-0.5">
@@ -275,7 +259,6 @@ export default function PropertyMap({
           </div>
         </div>
 
-        {/* EXTERNAL MAPS LINK & LOCATION ACCESS CTA */}
         <div className="flex items-center gap-2">
           <button
             type="button"
@@ -300,7 +283,6 @@ export default function PropertyMap({
         </div>
       </div>
 
-      {/* DISTANCE BADGE IF GEOLOCATION ACCESSED */}
       {distanceKm !== null && (
         <div className="mb-3 px-3.5 py-2 rounded-xl bg-blue-50 border border-blue-200 text-blue-700 text-xs font-medium flex items-center justify-between">
           <span>{locationStatus}</span>
@@ -310,7 +292,6 @@ export default function PropertyMap({
         </div>
       )}
 
-      {/* INTERACTIVE LEAFLET MAP CONTAINER */}
       <div className="relative w-full h-[360px] sm:h-[400px] rounded-2xl overflow-hidden border border-slate-200 shadow-inner">
         {loading && (
           <div className="absolute inset-0 z-10 bg-slate-100 flex flex-col items-center justify-center text-slate-500 gap-2">

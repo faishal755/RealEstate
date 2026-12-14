@@ -1,7 +1,7 @@
 import mongoose from "mongoose";
 import dns from "dns";
 
-// Set reliable public DNS and force IPv4 resolution to prevent Node ENOTFOUND / EBADRESP errors on Windows
+// force ipv4 on windows to avoid node dns issues with atlas
 if (process.platform === "win32") {
   try {
     dns.setDefaultResultOrder?.("ipv4first");

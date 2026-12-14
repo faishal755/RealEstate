@@ -1,6 +1,3 @@
-/**
- * Dynamically loads the Razorpay checkout.js script if not already present.
- */
 export const loadRazorpay = (): Promise<boolean> => {
   return new Promise((resolve) => {
     if (typeof window === "undefined") {
@@ -8,13 +5,11 @@ export const loadRazorpay = (): Promise<boolean> => {
       return;
     }
 
-    // Check if script is already loaded on window
     if ((window as any).Razorpay) {
       resolve(true);
       return;
     }
 
-    // Check if script tag is already in DOM
     const existingScript = document.querySelector(
       'script[src="https://checkout.razorpay.com/v1/checkout.js"]'
     );

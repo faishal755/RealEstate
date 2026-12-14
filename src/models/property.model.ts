@@ -7,7 +7,7 @@ import mongoose, { Schema, Document, Model, Types } from 'mongoose';
       listingType: 'sale' | 'rent';
       bhk: number;
       bathrooms: number;
-      price: number; // Stored as raw number in INR (e.g. 7500000 for 75 Lac)
+      price: number;
       areaSqFt: number;
       city: string;
       locality: string;
@@ -15,7 +15,7 @@ import mongoose, { Schema, Document, Model, Types } from 'mongoose';
       possessionStatus: 'ready' | 'under_construction';
       furnishing: 'unfurnished' | 'semi' | 'furnished';
       amenities: string[];
-      images: string[]; // ImageKit URLs (max 4 per PDF specification)
+      images: string[];
       owner: Types.ObjectId;
       isFeatured?: boolean;
       createdAt: Date;
@@ -60,7 +60,7 @@ import mongoose, { Schema, Document, Model, Types } from 'mongoose';
           type: [String],
           validate: [
             (val: string[]) => val.length <= 4,
-            'Cannot exceed 4 images per property specification',
+            'Cannot exceed 4 images per property',
           ],
           default: [],
         },

@@ -1,6 +1,3 @@
-/**
- * Formats Indian Rupee values into human-readable labels (e.g. ₹75 Lac, ₹1.25 Cr, or ₹45,000/mo)
- */
 export function formatINR(price: number, listingType: "sale" | "rent" = "sale"): string {
   if (price === undefined || price === null || isNaN(price)) return "₹0";
 

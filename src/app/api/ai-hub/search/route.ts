@@ -25,31 +25,22 @@ export interface AISearchResult {
     email?: string;
     mobileNumber?: string;
   };
-  matchScore: number; // 0 - 100
+  matchScore: number;
   aiHighlights: string[];
 }
 
-/**
- * Natural Language Processing (NLP) intent parser:
- * Extracts location, budget, BHK, property type, furnishing, and amenities from natural text.
- */
 function parseNaturalQuery(text: string) {
   const query = text.toLowerCase().trim();
 
-  // 1. Extract BHK (e.g., "3 bhk", "2 bedrooms", "1 bed")
   let bhk: number | null = null;
   const bhkMatch = query.match(/(\d+)\s*(?:bhk|bed|bedroom|br)\b/i);
   if (bhkMatch) {
     bhk = parseInt(bhkMatch[1], 10);
   }
 
-  // 2. Extract Budget / Price
   let maxPrice: number | null = null;
-  // Crores match: "under 2 cr", "below 1.5 crore", "budget 2.2 crores"
   const crMatch = query.match(/(?:under|below|budget|max|upto|within|around|<)?\s*(?:rs\.?|inr|₹)?\s*(\d+(?:\.\d+)?)\s*(?:crore|crores|cr)\b/i);
-  // Lakhs match: "under 80 lakhs", "50 lac", "upto 90 lacs", "60 l"
   const lakhMatch = query.match(/(?:under|below|budget|max|upto|within|around|<)?\s*(?:rs\.?|inr|₹)?\s*(\d+(?:\.\d+)?)\s*(?:lakh|lakhs|lac|lacs|l)\b/i);
-  // Thousands match: "under 40k", "25 thousand" (for rentals)
   const kMatch = query.match(/(?:under|below|budget|max|upto|within|around|<)?\s*(?:rs\.?|inr|₹)?\s*(\d+(?:\.\d+)?)\s*(?:k|thousand)\b/i);
 
   if (crMatch) {
@@ -60,7 +51,6 @@ function parseNaturalQuery(text: string) {
     maxPrice = Math.round(parseFloat(kMatch[1]) * 1000);
   }
 
-  // 3. Extract City
   const knownCities = [
     "mumbai",
     "pune",
@@ -89,7 +79,6 @@ function parseNaturalQuery(text: string) {
     }
   }
 
-  // 4. Extract Property Type
   let propertyType: string | null = null;
   if (/\b(?:villa|bungalow|independent house)\b/i.test(query)) {
     propertyType = "villa";
@@ -101,7 +90,6 @@ function parseNaturalQuery(text: string) {
     propertyType = "commercial";
   }
 
-  // 5. Extract Listing Type (Rent vs Sale)
   let listingType: string | null = null;
   if (/\b(?:rent|rental|lease|to rent)\b/i.test(query)) {
     listingType = "rent";
@@ -109,7 +97,6 @@ function parseNaturalQuery(text: string) {
     listingType = "sale";
   }
 
-  // 6. Extract Furnishing
   let furnishing: string | null = null;
   if (/\b(?:fully furnished|furnished)\b/i.test(query)) {
     furnishing = "furnished";
@@ -119,7 +106,6 @@ function parseNaturalQuery(text: string) {
     furnishing = "unfurnished";
   }
 
-  // 7. Extract Specialities & Amenities
   const requestedAmenities: string[] = [];
   const amenityKeywords: Record<string, string[]> = {
     "Swimming Pool": ["pool", "swimming pool", "swimming"],
@@ -155,7 +141,6 @@ function parseNaturalQuery(text: string) {
   };
 }
 
-// POST /api/ai-hub/search - Intelligent AI-Powered Property Search on User-Uploaded Properties
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
@@ -173,10 +158,8 @@ export async function POST(req: NextRequest) {
 
     await connectDb();
 
-    // 1. NLP Parse query string
     const parsed = parseNaturalQuery(query);
 
-    // Merge explicit filters (from dropdowns) with parsed NLP entities
     const finalCity = (explicitCity && explicitCity !== "all" ? explicitCity : parsed.city) || null;
     const finalBhk = explicitBhk && Number(explicitBhk) > 0 ? Number(explicitBhk) : parsed.bhk;
     const finalMaxPrice = explicitMaxPrice && Number(explicitMaxPrice) > 0 ? Number(explicitMaxPrice) : parsed.maxPrice;
@@ -185,13 +168,11 @@ export async function POST(req: NextRequest) {
     const finalListingType = (explicitListingType && explicitListingType !== "all" ? explicitListingType : parsed.listingType) || null;
     const finalFurnishing = (explicitFurnishing && explicitFurnishing !== "all" ? explicitFurnishing : parsed.furnishing) || null;
 
-    // Combine requested amenities
     const requestedAmenitiesSet = new Set<string>([
       ...parsed.requestedAmenities,
       ...(Array.isArray(explicitAmenities) ? explicitAmenities : [explicitAmenities].filter(Boolean)),
     ]);
 
-    // 2. Fetch all user-uploaded properties from database
     const dbProperties = await Property.find({})
       .populate({ path: "owner", select: "name email mobileNumber", model: User })
       .sort({ createdAt: -1 })
@@ -215,7 +196,6 @@ export async function POST(req: NextRequest) {
       });
     }
 
-    // 3. AI Relevance & Matching Engine
     const searchTerms = (query || "")
       .toLowerCase()
       .replace(/[^a-z0-9\s]/g, " ")
@@ -225,10 +205,9 @@ export async function POST(req: NextRequest) {
     const ranked: AISearchResult[] = [];
 
     for (const prop of dbProperties as any[]) {
-      let score = 55; // Baseline score
+      let score = 55;
       const highlights: string[] = [];
 
-      // A. Location Matching (City & Locality)
       if (finalCity) {
         const propCity = (prop.city || "").toLowerCase();
         const targetCity = finalCity.toLowerCase();
@@ -237,12 +216,10 @@ export async function POST(req: NextRequest) {
           score += 22;
           highlights.push(`Located in your preferred city: ${prop.city}`);
         } else {
-          // Significant penalty if location was explicitly targeted and does not match
           score -= 35;
         }
       }
 
-      // Check locality keyword relevance
       const fullLocality = `${prop.locality || ""} ${prop.address || ""}`.toLowerCase();
       let localityMatched = false;
       searchTerms.forEach((term: string) => {
@@ -253,7 +230,6 @@ export async function POST(req: NextRequest) {
         }
       });
 
-      // B. BHK Matching
       if (finalBhk) {
         if (prop.bhk === finalBhk) {
           score += 20;
@@ -266,7 +242,6 @@ export async function POST(req: NextRequest) {
         }
       }
 
-      // C. Price / Budget Matching
       if (finalMaxPrice) {
         if (prop.price <= finalMaxPrice) {
           const savings = finalMaxPrice - prop.price;
@@ -293,7 +268,6 @@ export async function POST(req: NextRequest) {
         score -= 10;
       }
 
-      // D. Property Type Matching (Apartment, Villa, Plot, Commercial)
       if (finalPropertyType) {
         if (prop.propertyType?.toLowerCase() === finalPropertyType.toLowerCase()) {
           score += 15;
@@ -303,7 +277,6 @@ export async function POST(req: NextRequest) {
         }
       }
 
-      // E. Listing Type Matching (Sale vs Rent)
       if (finalListingType) {
         if (prop.listingType?.toLowerCase() === finalListingType.toLowerCase()) {
           score += 10;
@@ -313,7 +286,6 @@ export async function POST(req: NextRequest) {
         }
       }
 
-      // F. Furnishing Matching
       if (finalFurnishing) {
         if (prop.furnishing?.toLowerCase() === finalFurnishing.toLowerCase()) {
           score += 8;
@@ -321,7 +293,6 @@ export async function POST(req: NextRequest) {
         }
       }
 
-      // G. Specialities & Amenities Matching
       const propAmenities = Array.isArray(prop.amenities) ? prop.amenities : [];
       const matchedAmenities: string[] = [];
 
@@ -341,7 +312,6 @@ export async function POST(req: NextRequest) {
         highlights.push(`Features requested: ${matchedAmenities.slice(0, 3).join(", ")}`);
       }
 
-      // H. Text / Description Semantic Relevance
       const fullText = `${prop.title} ${prop.description} ${prop.address}`.toLowerCase();
       let matchedTermCount = 0;
       searchTerms.forEach((term: string) => {
@@ -353,17 +323,14 @@ export async function POST(req: NextRequest) {
         score += Math.min(10, matchedTermCount * 3);
       }
 
-      // I. User-Uploaded Trust Factor
       if (prop.owner?.name) {
         highlights.push(`Directly listed by user: ${prop.owner.name}`);
       }
 
-      // If city was specified and property is in a completely different city, drop if score is too low
       if (finalCity && score < 45) {
         continue;
       }
 
-      // Clamp match score between 40% and 99%
       const finalScore = Math.max(42, Math.min(99, score));
 
       ranked.push({
@@ -393,7 +360,6 @@ export async function POST(req: NextRequest) {
       });
     }
 
-    // Sort descending by AI match score
     ranked.sort((a, b) => b.matchScore - a.matchScore);
 
     return NextResponse.json({

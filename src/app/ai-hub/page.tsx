@@ -70,7 +70,6 @@ const SUGGESTED_PROMPTS = [
 ];
 
 export default function AIHubPage() {
-  // Search Query & Filters
   const [query, setQuery] = useState("3 BHK apartment in Mumbai with gym and pool");
   const [city, setCity] = useState("all");
   const [bhk, setBhk] = useState("all");
@@ -80,7 +79,6 @@ export default function AIHubPage() {
   const [selectedAmenities, setSelectedAmenities] = useState<string[]>([]);
   const [showFilters, setShowFilters] = useState(false);
 
-  // Results & States
   const [loading, setLoading] = useState(false);
   const [results, setResults] = useState<AISearchResult[]>([]);
   const [parsedIntent, setParsedIntent] = useState<any>(null);
@@ -128,7 +126,6 @@ export default function AIHubPage() {
 
   const selectPrompt = (promptText: string) => {
     setQuery(promptText);
-    // Execute search with selected prompt
     setTimeout(() => {
       fetch("/api/ai-hub/search", {
         method: "POST",
@@ -144,7 +141,6 @@ export default function AIHubPage() {
     }, 50);
   };
 
-  // Perform initial search on mount
   useEffect(() => {
     handleSearch();
   }, []);
@@ -153,7 +149,6 @@ export default function AIHubPage() {
     <div className="w-full min-h-screen bg-slate-50 flex flex-col">
       <Nav />
       <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 w-full pt-28 pb-16">
-        {/* HERO AI SEARCH SECTION */}
         <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-green-950 via-green-800 to-slate-900 text-white p-6 sm:p-10 shadow-2xl mb-8">
           <div className="absolute top-0 right-0 -mt-8 -mr-8 w-80 h-80 rounded-full bg-green-500/10 blur-3xl pointer-events-none" />
 
@@ -171,7 +166,6 @@ export default function AIHubPage() {
             </p>
           </div>
 
-          {/* MAIN AI PROMPT INPUT */}
           <form onSubmit={handleSearch} className="mt-8 space-y-4 relative z-10">
             <div className="flex flex-col sm:flex-row gap-3">
               <div className="flex-1 flex items-center gap-3 px-4 py-3.5 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 text-white focus-within:bg-white focus-within:text-slate-900 transition-all shadow-inner">
@@ -228,7 +222,6 @@ export default function AIHubPage() {
               </div>
             </div>
 
-            {/* SUGGESTION PROMPTS */}
             <div className="pt-2 flex flex-wrap items-center gap-2 text-xs">
               <span className="text-green-200/70 text-[11px] font-semibold">Try asking:</span>
               {SUGGESTED_PROMPTS.map((prompt, idx) => (
@@ -243,7 +236,6 @@ export default function AIHubPage() {
               ))}
             </div>
 
-            {/* EXPANDABLE QUICK FILTERS */}
             {showFilters && (
               <div className="mt-4 p-5 rounded-2xl bg-slate-900/90 backdrop-blur-md border border-white/15 text-slate-200 space-y-4 animate-in fade-in duration-200">
                 <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs">
@@ -320,7 +312,6 @@ export default function AIHubPage() {
                   </div>
                 </div>
 
-                {/* SPECIALITY / AMENITY PILLS */}
                 <div>
                   <span className="block text-[11px] font-bold text-slate-300 mb-2">
                     Specialities & Desired Amenities
@@ -351,7 +342,6 @@ export default function AIHubPage() {
           </form>
         </div>
 
-        {/* AI PARSED INTENT INDICATOR */}
         {parsedIntent && (
           <div className="mb-6 p-4 rounded-2xl bg-white border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3 text-xs">
             <div className="flex items-center gap-2">
@@ -394,14 +384,12 @@ export default function AIHubPage() {
           </div>
         )}
 
-        {/* ERROR MESSAGE */}
         {errorMsg && (
           <div className="mb-6 p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs">
             {errorMsg}
           </div>
         )}
 
-        {/* RESULTS SECTION */}
         <div className="space-y-6">
           <div className="flex items-center justify-between">
             <h2 className="text-base font-extrabold text-slate-900 flex items-center gap-2">
@@ -458,7 +446,6 @@ export default function AIHubPage() {
                     className="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group"
                   >
                     <div>
-                      {/* Property Image & Match Badge */}
                       <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
                         <img
                           src={coverImage}
@@ -466,7 +453,6 @@ export default function AIHubPage() {
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         />
 
-                        {/* Top Left: Listing Type & Property Type */}
                         <div className="absolute top-3 left-3 flex flex-wrap gap-1.5 z-10">
                           <span
                             className={`px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase tracking-wider text-white shadow-sm ${
@@ -480,7 +466,6 @@ export default function AIHubPage() {
                           </span>
                         </div>
 
-                        {/* Top Right: AI Match Score */}
                         <div className="absolute top-3 right-3 z-10">
                           <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/90 backdrop-blur-md text-white font-extrabold text-xs shadow-lg">
                             <Flame className="w-3.5 h-3.5" />
@@ -488,7 +473,6 @@ export default function AIHubPage() {
                           </div>
                         </div>
 
-                        {/* Bottom Bar: Furnishing */}
                         {property.furnishing && (
                           <div className="absolute bottom-3 left-3 px-2 py-1 rounded-md bg-black/60 backdrop-blur-md text-white text-[10px] font-medium capitalize">
                             {property.furnishing}
@@ -496,7 +480,6 @@ export default function AIHubPage() {
                         )}
                       </div>
 
-                      {/* Content Section */}
                       <div className="p-5 space-y-3">
                         <div className="flex items-start justify-between gap-2">
                           <div>
@@ -516,7 +499,6 @@ export default function AIHubPage() {
                           {property.title}
                         </h3>
 
-                        {/* Key Specs */}
                         <div className="flex items-center gap-4 text-xs text-slate-600 pt-1 border-t border-slate-100">
                           {property.bhk > 0 && (
                             <span className="flex items-center gap-1 font-semibold">
@@ -538,7 +520,6 @@ export default function AIHubPage() {
                           )}
                         </div>
 
-                        {/* AI Match Reasons / Highlights */}
                         {property.aiHighlights && property.aiHighlights.length > 0 && (
                           <div className="pt-2 border-t border-slate-100 space-y-1.5">
                             <span className="text-[10px] font-extrabold uppercase tracking-wider text-green-700 flex items-center gap-1">
@@ -559,7 +540,6 @@ export default function AIHubPage() {
                       </div>
                     </div>
 
-                    {/* Bottom Action Footer */}
                     <div className="px-5 pb-5 pt-2 flex items-center justify-between border-t border-slate-100 gap-2">
                       <div className="flex items-center gap-1.5 text-xs text-slate-500">
                         <User className="w-3.5 h-3.5 text-slate-400" />

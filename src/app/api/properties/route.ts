@@ -4,7 +4,6 @@ import Property from "@/models/property.model";
 import User from "@/models/user.model";
 import { NextRequest, NextResponse } from "next/server";
 
-// GET /api/properties - Search & Filter Properties
 export async function GET(req: NextRequest) {
   try {
     await connectDb();
@@ -13,7 +12,6 @@ export async function GET(req: NextRequest) {
 
     const query: any = {};
 
-    // 1. City & Locality filters (Case-insensitive)
     const escapeRegex = (val: string) =>
       val.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
@@ -27,19 +25,16 @@ export async function GET(req: NextRequest) {
       query.locality = { $regex: new RegExp(escapeRegex(locality.trim()), "i") };
     }
 
-    // 2. Property Type (apartment, villa, plot, commercial)
     const propertyType = searchParams.get("propertyType");
     if (propertyType && propertyType.trim()) {
       query.propertyType = propertyType.trim();
     }
 
-    // 3. Listing Type (sale, rent)
     const listingType = searchParams.get("listingType");
     if (listingType && listingType.trim()) {
       query.listingType = listingType.trim();
     }
 
-    // 4. BHK Filter (e.g. 1, 2, 3, 4+)
     const bhk = searchParams.get("bhk");
     if (bhk) {
       const bhkNum = parseInt(bhk);
@@ -52,7 +47,6 @@ export async function GET(req: NextRequest) {
       }
     }
 
-    // 5. Price Range
     const minPrice = searchParams.get("minPrice");
     const maxPrice = searchParams.get("maxPrice");
     if (minPrice || maxPrice) {
@@ -65,25 +59,21 @@ export async function GET(req: NextRequest) {
       }
     }
 
-    // 6. Furnishing Status
     const furnishing = searchParams.get("furnishing");
     if (furnishing) {
       query.furnishing = furnishing;
     }
 
-    // 7. Possession Status
     const possessionStatus = searchParams.get("possessionStatus");
     if (possessionStatus) {
       query.possessionStatus = possessionStatus;
     }
 
-    // 8. Filter by Owner (for User Dashboard)
     const ownerId = searchParams.get("owner");
     if (ownerId) {
       query.owner = ownerId;
     }
 
-    // 9. Full Text Search
     const search = searchParams.get("search");
     if (search && search.trim()) {
       const regex = new RegExp(escapeRegex(search.trim()), "i");
@@ -96,7 +86,6 @@ export async function GET(req: NextRequest) {
       ];
     }
 
-    // 10. Fresh This Week Filter (properties created in past 7 days)
     const isFresh =
       searchParams.get("fresh") === "true" ||
       searchParams.get("freshThisWeek") === "true";
@@ -106,7 +95,6 @@ export async function GET(req: NextRequest) {
       query.createdAt = { $gte: sevenDaysAgo };
     }
 
-    // Sorting
     const sort = searchParams.get("sort") || "newest";
     let sortOption: any = { createdAt: -1 };
     if (sort === "price_asc") {
@@ -115,7 +103,6 @@ export async function GET(req: NextRequest) {
       sortOption = { price: -1 };
     }
 
-    // Pagination
     const page = Math.max(1, parseInt(searchParams.get("page") || "1", 10) || 1);
     const limit = Math.max(
       1,
@@ -152,7 +139,6 @@ export async function GET(req: NextRequest) {
   }
 }
 
-// POST /api/properties - Create Property (Authenticated)
 export async function POST(req: NextRequest) {
   try {
     const session = await auth();
@@ -183,7 +169,6 @@ export async function POST(req: NextRequest) {
       isFeatured,
     } = body;
 
-    // Validate Required Fields
     if (
       !title ||
       !description ||
@@ -202,7 +187,6 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Validate images max 4 (PDF specification)
     const propertyImages = Array.isArray(images) ? images : [];
     if (propertyImages.length > 4) {
       return NextResponse.json(

@@ -57,11 +57,11 @@ const PaymentSchema: Schema<IPayment> = new Schema(
     },
     feePercentage: {
       type: Number,
-      required: true, // 1 for sale, 10 for rent
+      required: true,
     },
     feeAmount: {
       type: Number,
-      required: true, // In INR (e.g. 50000 for 1% of 50 Lakh)
+      required: true,
       min: 1,
     },
     currency: {

@@ -29,7 +29,6 @@ import {
   User,
 } from "lucide-react";
 
-// Dynamically import Leaflet PropertyMap to prevent SSR window issues
 const PropertyMap = dynamic(() => import("@/components.tsx/PropertyMap"), {
   ssr: false,
   loading: () => (
@@ -56,7 +55,6 @@ function PropertyDetailContent() {
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [deleting, setDeleting] = useState(false);
 
-  // Schedule a Viewing Form States (Matches screenshot map.png)
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -68,14 +66,12 @@ function PropertyDetailContent() {
   const [bookingError, setBookingError] = useState("");
   const [minDateString, setMinDateString] = useState("");
 
-  // Set tomorrow as min visit date
   useEffect(() => {
     const tomorrow = new Date();
     tomorrow.setDate(tomorrow.getDate() + 1);
     setMinDateString(tomorrow.toISOString().split("T")[0]);
   }, []);
 
-  // Autofill user details if logged in
   useEffect(() => {
     if (session?.user) {
       if (session.user.name && !fullName) setFullName(session.user.name);
@@ -113,7 +109,6 @@ function PropertyDetailContent() {
     }
   };
 
-  // Handle Viewing Booking (Supports both logged-in and guest users)
   const handleScheduleVisit = async (e: React.FormEvent) => {
     e.preventDefault();
     setBookingError("");
@@ -200,7 +195,6 @@ function PropertyDetailContent() {
     <div className="w-full min-h-screen bg-slate-50 flex flex-col">
       <Nav />
       <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 w-full pt-28 pb-16">
-        {/* TOP BAR: BREADCRUMB & OWNER ACTIONS */}
         <div className="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-2 text-xs text-slate-500">
             <button
@@ -217,7 +211,6 @@ function PropertyDetailContent() {
             </span>
           </div>
 
-          {/* Owner Action Buttons (Exercise requirement: user can edit/delete own listing) */}
           {isOwner && (
             <div className="flex items-center gap-2">
               <button
@@ -232,10 +225,8 @@ function PropertyDetailContent() {
           )}
         </div>
 
-        {/* 4-IMAGE INTERACTIVE GALLERY (PDF MODULE 2 SPEC) */}
         <section className="mb-8">
           <div className="rounded-3xl overflow-hidden bg-slate-900 border border-slate-200 shadow-md">
-            {/* Main Featured Photo */}
             <div className="relative aspect-[16/9] md:aspect-[21/9] w-full bg-slate-950 overflow-hidden">
               <img
                 src={images[activeImageIndex]}
@@ -256,7 +247,6 @@ function PropertyDetailContent() {
               </div>
             </div>
 
-            {/* Thumbnails Row (up to 4 images) */}
             {images.length > 1 && (
               <div className="p-3 bg-slate-900 flex items-center gap-3 overflow-x-auto">
                 {images.map((img: string, idx: number) => (
@@ -282,11 +272,8 @@ function PropertyDetailContent() {
           </div>
         </section>
 
-        {/* DETAILS & BOOKING GRID */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* LEFT 7 COLUMNS: SPECS, DESCRIPTION, AMENITIES, AND LEAFLET MAP */}
           <div className="lg:col-span-7 space-y-6">
-            {/* Title & Price Card */}
             <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm">
               <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 border-b border-slate-100 pb-5">
                 <div>
@@ -311,7 +298,6 @@ function PropertyDetailContent() {
                 </div>
               </div>
 
-              {/* Quick Specs Badges */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-5">
                 {property.bhk > 0 && (
                   <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
@@ -357,7 +343,6 @@ function PropertyDetailContent() {
               </div>
             </div>
 
-            {/* Description */}
             <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm">
               <h2 className="text-base font-bold text-slate-900 mb-3">
                 About this Property
@@ -367,7 +352,6 @@ function PropertyDetailContent() {
               </p>
             </div>
 
-            {/* Amenities */}
             {property.amenities && property.amenities.length > 0 && (
               <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm">
                 <h2 className="text-base font-bold text-slate-900 mb-4">
@@ -387,7 +371,6 @@ function PropertyDetailContent() {
               </div>
             )}
 
-            {/* INTERACTIVE LEAFLET MAP SECTION (| Location - Matches Screenshot map.png) */}
             <PropertyMap
               city={property.city}
               locality={property.locality}
@@ -398,13 +381,10 @@ function PropertyDetailContent() {
             />
           </div>
 
-          {/* RIGHT 5 COLUMNS: SCHEDULE A VIEWING CARD  */}
           <div className="lg:col-span-5 space-y-6 lg:sticky lg:top-28">
-            {/* PLATFORM BROKERAGE FEE CARD (1% Sale / 10% Rent) */}
             <PlatformFeeCard property={property} />
 
             <div className="bg-[#1a202c] text-white rounded-3xl p-6 sm:p-7 shadow-2xl border border-slate-800">
-              {/* LISTED PRICE HEADER */}
               <div className="mb-4 pb-4 border-b border-slate-800">
                 <span className="text-[10px] uppercase font-bold tracking-wider text-slate-400 block mb-1">
                   Listed Price
@@ -414,7 +394,6 @@ function PropertyDetailContent() {
                 </span>
               </div>
 
-              {/* CARD TITLE */}
               <div className="flex items-center gap-2 mb-4">
                 <CalendarCheck className="w-4 h-4 text-emerald-400" />
                 <h3 className="text-sm font-bold text-white tracking-wide">
@@ -456,7 +435,6 @@ function PropertyDetailContent() {
                     </div>
                   )}
 
-                  {/* FULL NAME */}
                   <div>
                     <label className="text-[10px] uppercase font-bold text-slate-400 tracking-wider mb-1 block">
                       Full Name
@@ -471,7 +449,6 @@ function PropertyDetailContent() {
                     />
                   </div>
 
-                  {/* EMAIL */}
                   <div>
                     <label className="text-[10px] uppercase font-bold text-slate-400 tracking-wider mb-1 block">
                       Email
@@ -486,7 +463,6 @@ function PropertyDetailContent() {
                     />
                   </div>
 
-                  {/* PHONE */}
                   <div>
                     <label className="text-[10px] uppercase font-bold text-slate-400 tracking-wider mb-1 block">
                       Phone
@@ -501,7 +477,6 @@ function PropertyDetailContent() {
                     />
                   </div>
 
-                  {/* DATE & TIME ROW */}
                   <div className="grid grid-cols-2 gap-3">
                     <div>
                       <label className="text-[10px] uppercase font-bold text-slate-400 tracking-wider mb-1 block">
@@ -532,7 +507,6 @@ function PropertyDetailContent() {
                     </div>
                   </div>
 
-                  {/* SUBMIT BUTTON */}
                   <button
                     type="submit"
                     disabled={submittingBooking}
@@ -555,7 +529,6 @@ function PropertyDetailContent() {
               )}
             </div>
 
-            {/* OWNER INFO CARD */}
             <div className="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-4">
               <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">
                 Listed By Owner

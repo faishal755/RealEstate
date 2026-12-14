@@ -1,4 +1,3 @@
-// In-memory sliding window rate limiter
 interface RateLimitEntry {
   count: number;
   resetTime: number;
@@ -6,7 +5,6 @@ interface RateLimitEntry {
 
 const rateLimitMap = new Map<string, RateLimitEntry>();
 
-// Periodic cleanup of expired rate limit keys every 5 minutes
 if (typeof setInterval !== "undefined") {
   setInterval(() => {
     const now = Date.now();
@@ -18,13 +16,6 @@ if (typeof setInterval !== "undefined") {
   }, 5 * 60 * 1000);
 }
 
-/**
- * Checks whether an IP has exceeded the allowed request quota.
- * @param ip Client IP address
- * @param bucket Specific bucket key (e.g. "auth", "appointments", "api")
- * @param maxRequests Maximum requests allowed within window (default: 30)
- * @param windowMs Time window in milliseconds (default: 60 seconds)
- */
 export function checkRateLimit(
   ip: string,
   bucket: string = "general",
@@ -37,7 +28,6 @@ export function checkRateLimit(
   const record = rateLimitMap.get(key);
 
   if (!record || now > record.resetTime) {
-    // New window
     rateLimitMap.set(key, {
       count: 1,
       resetTime: now + windowMs,
@@ -50,7 +40,6 @@ export function checkRateLimit(
   }
 
   if (record.count >= maxRequests) {
-    // Limit exceeded
     return {
       isAllowed: false,
       remaining: 0,

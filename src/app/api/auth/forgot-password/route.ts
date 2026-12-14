@@ -18,9 +18,8 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ message: "No account found with this email" }, { status: 404 });
     }
 
-    // Generate 6-digit reset OTP
     const resetToken = Math.floor(100000 + Math.random() * 900000).toString();
-    const resetExpires = new Date(Date.now() + 15 * 60 * 1000); // 15 mins expiry
+    const resetExpires = new Date(Date.now() + 15 * 60 * 1000);
 
     user.resetPasswordToken = resetToken;
     user.resetPasswordExpires = resetExpires;

@@ -34,7 +34,6 @@ export async function POST(req: NextRequest) {
     const isDemo = razorpayOrderId.startsWith("order_mock_");
 
     if (!isDemo) {
-      // Verify cryptographic signature
       const isValid = verifyRazorpaySignature({
         orderId: razorpayOrderId,
         paymentId: razorpayPaymentId,
@@ -57,7 +56,6 @@ export async function POST(req: NextRequest) {
 
     await connectDb();
 
-    // Update payment record to completed
     const payment = await Payment.findOneAndUpdate(
       { razorpayOrderId },
       {
@@ -83,7 +81,6 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Send email confirmation in background safely
     try {
       const userEmail = (payment.user as any)?.email;
       const userName = (payment.user as any)?.name || "Valued User";
@@ -149,7 +146,6 @@ export async function POST(req: NextRequest) {
       }
     } catch (mailError) {
       console.warn("Could not dispatch receipt email:", mailError);
-      // Non-blocking: continue response
     }
 
     return NextResponse.json(

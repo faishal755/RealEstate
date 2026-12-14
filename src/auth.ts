@@ -66,14 +66,11 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
     },
     async jwt({ token, user }) {
       if (user) {
-        // First sign-in: seed token from the user object returned by authorize()
         token.name = user.name;
         token.id = user.id;
         token.email = user.email;
       }
 
-      // Always re-read role from DB so changes take effect without re-login.
-      // Wrapped in try/catch so a DB outage never crashes auth().
       if (token.email) {
         try {
           await connectDb();
@@ -83,7 +80,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
             token.id = dbUser._id.toString();
           }
         } catch {
-          // DB unreachable — fall back to cached token values silently
+          // keep cached token values if db is unreachable
         }
       }
 

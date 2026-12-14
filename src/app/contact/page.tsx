@@ -18,7 +18,6 @@ import {
   Sparkles,
 } from "lucide-react";
 
-// Dynamically import Leaflet PropertyMap for headquarters location map
 const PropertyMap = dynamic(() => import("@/components.tsx/PropertyMap"), {
   ssr: false,
   loading: () => (
@@ -60,7 +59,6 @@ export default function ContactPage() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitting(true);
-    // Simulate instantaneous contact dispatch
     setTimeout(() => {
       setSubmitting(false);
       setSubmitted(true);
@@ -72,7 +70,6 @@ export default function ContactPage() {
       <Nav />
 
       <main className="flex-1 max-w-6xl mx-auto px-4 sm:px-6 w-full pt-28 pb-20">
-        {/* HEADER */}
         <div className="text-center max-w-2xl mx-auto mb-12">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-green-100 border border-green-200 text-green-800 text-xs font-semibold mb-4">
             <MessageSquare className="w-3.5 h-3.5" />
@@ -86,9 +83,7 @@ export default function ContactPage() {
           </p>
         </div>
 
-        {/* TWO-COLUMN GRID: CONTACT INFO & CONTACT FORM */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-16">
-          {/* LEFT 5 COLUMNS: DIRECT CONTACT DETAILS */}
           <div className="lg:col-span-5 space-y-6">
             <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
               <h2 className="text-lg font-bold text-slate-900">Contact Information</h2>
@@ -163,7 +158,6 @@ export default function ContactPage() {
               </div>
             </div>
 
-            {/* HEADQUARTERS MAP PREVIEW */}
             <PropertyMap
               city="Indore"
               locality="Geeta Bhawan"
@@ -173,7 +167,6 @@ export default function ContactPage() {
             />
           </div>
 
-          {/* RIGHT 7 COLUMNS: CONTACT FORM */}
           <div className="lg:col-span-7 bg-white rounded-3xl border border-slate-200 p-6 sm:p-10 shadow-sm">
             <h2 className="text-xl font-extrabold text-slate-900 mb-2">
               Send Us a Message
@@ -311,7 +304,6 @@ export default function ContactPage() {
           </div>
         </div>
 
-        {/* FREQUENTLY ASKED QUESTIONS */}
         <section className="bg-white rounded-3xl border border-slate-200 p-8 sm:p-12 shadow-sm">
           <div className="flex items-center gap-2 mb-6">
             <HelpCircle className="w-5 h-5 text-green-700" />

@@ -30,7 +30,6 @@ export default function ReceiptModal({ isOpen, onClose, payment }: ReceiptModalP
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
       <div className="bg-white w-full max-w-lg rounded-3xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[90vh]">
-        {/* MODAL HEADER */}
         <div className="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
           <div className="flex items-center gap-2">
             <div className="w-8 h-8 rounded-lg bg-green-500/20 border border-green-400/40 flex items-center justify-center text-green-400">
@@ -49,7 +48,6 @@ export default function ReceiptModal({ isOpen, onClose, payment }: ReceiptModalP
           </button>
         </div>
 
-        {/* RECEIPT CONTENT (PRINTABLE AREA) */}
         <div id="printable-receipt" className="p-6 sm:p-8 space-y-6 overflow-y-auto flex-1 text-slate-800">
           <div className="flex items-center justify-between border-b border-slate-100 pb-4">
             <div>
@@ -72,7 +70,6 @@ export default function ReceiptModal({ isOpen, onClose, payment }: ReceiptModalP
             </div>
           </div>
 
-          {/* RECEIPT METADATA */}
           <div className="grid grid-cols-2 gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-100 text-xs">
             <div>
               <span className="text-[10px] uppercase font-bold text-slate-400 block mb-0.5">
@@ -108,7 +105,6 @@ export default function ReceiptModal({ isOpen, onClose, payment }: ReceiptModalP
             </div>
           </div>
 
-          {/* PROPERTY & LINE ITEM */}
           <div className="border border-slate-200 rounded-2xl p-4">
             <h4 className="text-xs font-bold text-slate-900 mb-1">
               {property.title || payment.notes?.propertyTitle || "Property Deal"}
@@ -155,7 +151,6 @@ export default function ReceiptModal({ isOpen, onClose, payment }: ReceiptModalP
           </div>
         </div>
 
-        {/* MODAL FOOTER */}
         <div className="px-6 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
           <button
             onClick={onClose}

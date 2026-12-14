@@ -37,7 +37,6 @@ export default function NewPropertyPage() {
   const router = useRouter();
   const { data: session, status } = useSession();
 
-  // Form Fields
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [propertyType, setPropertyType] = useState<"apartment" | "villa" | "plot" | "commercial">("apartment");
@@ -53,7 +52,6 @@ export default function NewPropertyPage() {
   const [furnishing, setFurnishing] = useState<"unfurnished" | "semi" | "furnished">("semi");
   const [amenities, setAmenities] = useState<string[]>([]);
 
-  // Images state (files selected for upload & preview URLs)
   const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
   const [previewUrls, setPreviewUrls] = useState<string[]>([]);
   const [loading, setLoading] = useState(false);
@@ -64,7 +62,7 @@ export default function NewPropertyPage() {
     const newFiles = Array.from(e.target.files);
 
     if (selectedFiles.length + newFiles.length > 4) {
-      setErrorMsg("Specification limit: Maximum 4 photos allowed per property.");
+      setErrorMsg("Maximum 4 photos allowed per property.");
       return;
     }
 
@@ -114,7 +112,6 @@ export default function NewPropertyPage() {
     setLoading(true);
 
     try {
-      // 1. Upload Images to CDN via /api/upload
       const formData = new FormData();
       selectedFiles.forEach((file) => {
         formData.append("images", file);
@@ -126,7 +123,6 @@ export default function NewPropertyPage() {
 
       const uploadedImageUrls = uploadRes.data.urls;
 
-      // 2. Create Property Record via /api/properties
       const propertyData = {
         title,
         description,
@@ -182,14 +178,12 @@ export default function NewPropertyPage() {
         )}
 
         <form onSubmit={handleSubmit} className="space-y-8">
-          {/* SECTION 1: BASIC INFORMATION */}
           <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
             <h2 className="text-base font-bold text-slate-900 flex items-center gap-2 border-b border-slate-100 pb-3">
               <Building2 className="w-4 h-4 text-green-600" />
               Basic Information
             </h2>
 
-            {/* Listing Type & Property Type */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="text-xs font-semibold text-slate-700 block mb-1.5">
@@ -238,7 +232,6 @@ export default function NewPropertyPage() {
               </div>
             </div>
 
-            {/* Title */}
             <div>
               <label className="text-xs font-semibold text-slate-700 block mb-1.5">
                 Property Title *
@@ -253,7 +246,6 @@ export default function NewPropertyPage() {
               />
             </div>
 
-            {/* Description */}
             <div>
               <label className="text-xs font-semibold text-slate-700 block mb-1.5">
                 Detailed Description *
@@ -269,7 +261,6 @@ export default function NewPropertyPage() {
             </div>
           </div>
 
-          {/* SECTION 2: PRICING & PROPERTY SPECS */}
           <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
             <h2 className="text-base font-bold text-slate-900 flex items-center gap-2 border-b border-slate-100 pb-3">
               <Sparkles className="w-4 h-4 text-amber-500" />
@@ -277,7 +268,6 @@ export default function NewPropertyPage() {
             </h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {/* Price with Live INR Formatting */}
               <div>
                 <label className="text-xs font-semibold text-slate-700 block mb-1.5">
                   Expected Price (₹ in INR) *
@@ -297,7 +287,6 @@ export default function NewPropertyPage() {
                 )}
               </div>
 
-              {/* Area in Sq.Ft. */}
               <div>
                 <label className="text-xs font-semibold text-slate-700 block mb-1.5">
                   Super Built-up Area (Sq.Ft.) *
@@ -312,7 +301,6 @@ export default function NewPropertyPage() {
                 />
               </div>
 
-              {/* BHK (Hidden for plots) */}
               {propertyType !== "plot" && (
                 <>
                   <div>
@@ -350,7 +338,6 @@ export default function NewPropertyPage() {
                 </>
               )}
 
-              {/* Furnishing */}
               <div>
                 <label className="text-xs font-semibold text-slate-700 block mb-1.5">
                   Furnishing Status
@@ -366,7 +353,6 @@ export default function NewPropertyPage() {
                 </select>
               </div>
 
-              {/* Possession */}
               <div>
                 <label className="text-xs font-semibold text-slate-700 block mb-1.5">
                   Possession Status
@@ -383,7 +369,6 @@ export default function NewPropertyPage() {
             </div>
           </div>
 
-          {/* SECTION 3: LOCATION DETAILS */}
           <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
             <h2 className="text-base font-bold text-slate-900 flex items-center gap-2 border-b border-slate-100 pb-3">
               <MapPin className="w-4 h-4 text-emerald-600" />
@@ -435,7 +420,6 @@ export default function NewPropertyPage() {
             </div>
           </div>
 
-          {/* SECTION 4: AMENITIES */}
           <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
             <h2 className="text-base font-bold text-slate-900 border-b border-slate-100 pb-3">
               Amenities & Facilities
@@ -470,7 +454,6 @@ export default function NewPropertyPage() {
             </div>
           </div>
 
-          {/* SECTION 5: PHOTOS UPLOAD (MAX 4) */}
           <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
@@ -483,10 +466,9 @@ export default function NewPropertyPage() {
             </div>
 
             <p className="text-xs text-slate-500">
-              According to project specifications, each property listing supports up to <b>4 high-resolution images</b> stored on the CDN.
+              Each property listing supports up to <b>4 high-resolution images</b> stored on the CDN.
             </p>
 
-            {/* Upload Dropzone */}
             {selectedFiles.length < 4 && (
               <label className="border-2 border-dashed border-slate-300 hover:border-green-500 bg-slate-50 hover:bg-green-50/30 rounded-2xl p-6 sm:p-8 flex flex-col items-center justify-center cursor-pointer transition text-center">
                 <ImagePlus className="w-8 h-8 text-slate-400 mb-2" />
@@ -506,7 +488,6 @@ export default function NewPropertyPage() {
               </label>
             )}
 
-            {/* Thumbnail Previews */}
             {previewUrls.length > 0 && (
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
                 {previewUrls.map((url, index) => (
@@ -537,7 +518,6 @@ export default function NewPropertyPage() {
             )}
           </div>
 
-          {/* SUBMIT BUTTON */}
           <div className="flex justify-end gap-3 pt-2">
             <button
               type="button"

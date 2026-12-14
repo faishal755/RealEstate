@@ -44,7 +44,6 @@ function DashboardContent() {
 
   const [authModalOpen, setAuthModalOpen] = useState(false);
 
-  // Data states
   const [myProperties, setMyProperties] = useState<any[]>([]);
   const [myAppointments, setMyAppointments] = useState<any[]>([]);
   const [receivedInquiries, setReceivedInquiries] = useState<any[]>([]);
@@ -54,7 +53,6 @@ function DashboardContent() {
   const [loading, setLoading] = useState(true);
   const [actionLoadingId, setActionLoadingId] = useState<string | null>(null);
 
-  // Fetch Dashboard Data
   const loadDashboardData = async () => {
     if (!session?.user?.id) return;
     setLoading(true);
@@ -105,7 +103,6 @@ function DashboardContent() {
     }
   }, [session, status]);
 
-  // Handle Cancel Appointment (for booker)
   const handleCancelAppointment = async (appointmentId: string) => {
     if (!confirm("Are you sure you want to cancel this viewing appointment?")) return;
     setActionLoadingId(appointmentId);
@@ -122,7 +119,6 @@ function DashboardContent() {
     }
   };
 
-  // Handle Confirm / Decline Request (for property owner)
   const handleUpdateStatus = async (appointmentId: string, newStatus: "confirmed" | "cancelled") => {
     setActionLoadingId(appointmentId);
 
@@ -138,7 +134,6 @@ function DashboardContent() {
     }
   };
 
-  // Handle Delete Property
   const handleDeleteProperty = async (propertyId: string) => {
     if (!confirm("Are you sure you want to delete this property listing?")) return;
     setActionLoadingId(propertyId);
@@ -153,7 +148,6 @@ function DashboardContent() {
     }
   };
 
-  // Status Badge Component
   const renderStatusBadge = (status: string) => {
     if (status === "confirmed") {
       return (
@@ -179,7 +173,6 @@ function DashboardContent() {
     );
   };
 
-  // Unauthenticated / Protected Route Guard
   if (status === "unauthenticated" || (!session?.user && !loading)) {
     return (
       <div className="w-full min-h-screen bg-slate-50 flex flex-col pt-32 pb-20">
@@ -208,7 +201,6 @@ function DashboardContent() {
   return (
     <div className="w-full min-h-screen bg-slate-50 flex flex-col pt-28 pb-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 w-full">
-        {/* DASHBOARD HEADER */}
         <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm mb-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="flex items-center gap-4">
             <div className="w-14 h-14 rounded-2xl bg-green-600  text-white font-bold text-xl flex items-center justify-center shadow-lg shadow-green-500/20">
@@ -229,7 +221,6 @@ function DashboardContent() {
             </div>
           </div>
 
-          {/* Quick Action: Post Property */}
           <button
             onClick={() => router.push("/properties/new")}
             className="px-5 py-3 rounded-2xl bg-green-600 hover:bg-green-700 text-white font-bold text-xs shadow-md shadow-green-500/20 transition flex items-center justify-center gap-2"
@@ -239,7 +230,6 @@ function DashboardContent() {
           </button>
         </div>
 
-        {/* STATS TILES */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
           <div
             onClick={() => setActiveTab("properties")}
@@ -306,7 +296,6 @@ function DashboardContent() {
           </div>
         </div>
 
-        {/* TABS NAVIGATION */}
         <div className="flex border-b border-slate-200 mb-6 gap-6 overflow-x-auto">
           <button
             onClick={() => setActiveTab("properties")}
@@ -357,7 +346,6 @@ function DashboardContent() {
           </button>
         </div>
 
-        {/* TAB 1: MY PROPERTIES */}
         {activeTab === "properties" && (
           <div>
             {loading ? (
@@ -441,7 +429,6 @@ function DashboardContent() {
           </div>
         )}
 
-        {/* TAB 2: MY BOOKED VISITS */}
         {activeTab === "appointments" && (
           <div>
             {loading ? (
@@ -517,7 +504,6 @@ function DashboardContent() {
                         </div>
                       </div>
 
-                      {/* Cancel Action */}
                       <div className="flex items-center gap-2 self-end sm:self-center">
                         <button
                           onClick={() => router.push(`/properties/${appt.property?._id}`)}
@@ -545,7 +531,6 @@ function DashboardContent() {
           </div>
         )}
 
-        {/* TAB 3: RECEIVED VIEWING REQUESTS (INQUIRIES) */}
         {activeTab === "inquiries" && (
           <div>
             {loading ? (
@@ -587,7 +572,6 @@ function DashboardContent() {
                         {renderStatusBadge(inq.status)}
                       </div>
 
-                      {/* Visitor details & Slot */}
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
                         <div className="space-y-1">
                           <span className="text-[10px] uppercase font-bold text-slate-400">
@@ -632,7 +616,6 @@ function DashboardContent() {
                         </div>
                       </div>
 
-                      {/* Owner Decision Action Buttons */}
                       {inq.status === "pending" && (
                         <div className="pt-3 border-t border-slate-100 flex items-center justify-end gap-2">
                           <button
@@ -660,7 +643,6 @@ function DashboardContent() {
           </div>
         )}
 
-        {/* TAB 4: PLATFORM FEES & RECEIPTS */}
         {activeTab === "payments" && (
           <div>
             {loading ? (
@@ -742,7 +724,6 @@ function DashboardContent() {
                         </div>
                       </div>
 
-                      {/* AMOUNT & ACTIONS */}
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between md:justify-end gap-4 border-t sm:border-t-0 pt-3 sm:pt-0 border-slate-100">
                         <div className="text-left sm:text-right">
                           <span className="text-[10px] font-bold uppercase text-slate-400 block">
@@ -789,7 +770,6 @@ function DashboardContent() {
         )}
       </div>
 
-      {/* RECEIPT MODAL */}
       <ReceiptModal
         isOpen={showReceiptModal}
         onClose={() => setShowReceiptModal(false)}

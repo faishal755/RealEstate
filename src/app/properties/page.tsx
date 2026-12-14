@@ -24,7 +24,6 @@ function PropertiesContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
 
-  // Filter States
   const [properties, setProperties] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [totalCount, setTotalCount] = useState(0);
@@ -110,7 +109,6 @@ function PropertiesContent() {
   return (
     <div className="w-full min-h-screen bg-slate-50 flex flex-col pt-28 pb-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 w-full">
-        {/* Header Title */}
         <div className="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
@@ -122,7 +120,6 @@ function PropertiesContent() {
           </div>
 
           <div className="flex items-center gap-3">
-            {/* Sort Selector */}
             <div className="flex items-center gap-2 bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 shadow-sm">
               <ArrowUpDown className="w-3.5 h-3.5 text-slate-400" />
               <select
@@ -139,7 +136,6 @@ function PropertiesContent() {
               </select>
             </div>
 
-            {/* Mobile Filter Toggle */}
             <button
               onClick={() => setMobileFilterOpen(true)}
               className="lg:hidden flex items-center gap-1.5 px-3 py-2 rounded-xl bg-green-600 text-white text-xs font-bold shadow-sm"
@@ -150,9 +146,7 @@ function PropertiesContent() {
           </div>
         </div>
 
-        {/* Layout Grid: Sidebar Filters + Property Cards */}
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
-          {/* DESKTOP FILTER SIDEBAR */}
           <aside className="hidden lg:block lg:col-span-1 bg-white border border-slate-200 rounded-3xl p-6 shadow-sm h-fit sticky top-28">
             <div className="flex items-center justify-between mb-5 pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
@@ -170,7 +164,6 @@ function PropertiesContent() {
             </div>
 
             <form onSubmit={handleApplyFilters} className="space-y-4">
-              {/* City Input */}
               <div>
                 <label className="text-xs font-semibold text-slate-700 block mb-1.5">
                   City / Location
@@ -187,7 +180,6 @@ function PropertiesContent() {
                 </div>
               </div>
 
-              {/* Listing Type */}
               <div>
                 <label className="text-xs font-semibold text-slate-700 block mb-1.5">
                   Looking To
@@ -214,7 +206,6 @@ function PropertiesContent() {
                 </div>
               </div>
 
-              {/* Property Type */}
               <div>
                 <label className="text-xs font-semibold text-slate-700 block mb-1.5">
                   Property Type
@@ -232,7 +223,6 @@ function PropertiesContent() {
                 </select>
               </div>
 
-              {/* BHK Selection */}
               <div>
                 <label className="text-xs font-semibold text-slate-700 block mb-1.5">
                   Bedrooms (BHK)
@@ -261,7 +251,6 @@ function PropertiesContent() {
                 </div>
               </div>
 
-              {/* Price Range */}
               <div>
                 <label className="text-xs font-semibold text-slate-700 block mb-1.5">
                   Price Range (₹)
@@ -293,9 +282,7 @@ function PropertiesContent() {
             </form>
           </aside>
 
-          {/* PROPERTY CARDS GRID */}
           <main className="lg:col-span-3">
-            {/* Active Fresh Filter Banner */}
             {fresh && (
               <div className="mb-5 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-between gap-3 text-emerald-950 shadow-sm animate-fade-in">
                 <div className="flex items-center gap-3">
@@ -330,7 +317,6 @@ function PropertiesContent() {
               </div>
             )}
 
-            {/* Results Counter */}
             <div className="mb-4 flex items-center justify-between text-xs text-slate-500">
               <span>
                 Showing <b className="text-slate-900">{properties.length}</b> of{" "}
@@ -375,7 +361,6 @@ function PropertiesContent() {
         </div>
       </div>
 
-      {/* MOBILE FILTER MODAL */}
       {mobileFilterOpen && (
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center lg:hidden">
           <div

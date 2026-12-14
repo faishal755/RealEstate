@@ -8,7 +8,6 @@ interface RouteParams {
   params: Promise<{ id: string }>;
 }
 
-// GET /api/properties/[id] - Fetch single property
 export async function GET(req: NextRequest, { params }: RouteParams) {
   try {
     const { id } = await params;
@@ -36,7 +35,6 @@ export async function GET(req: NextRequest, { params }: RouteParams) {
   }
 }
 
-// PUT /api/properties/[id] - Update property (Ownership check)
 export async function PUT(req: NextRequest, { params }: RouteParams) {
   try {
     const session = await auth();
@@ -58,7 +56,6 @@ export async function PUT(req: NextRequest, { params }: RouteParams) {
       );
     }
 
-    // Ownership Enforcement (PDF Exercise Requirement)
     const isOwner = existingProperty.owner.toString() === session.user.id;
     const isAdmin = (session.user as any).role === "admin";
 
@@ -71,10 +68,9 @@ export async function PUT(req: NextRequest, { params }: RouteParams) {
 
     const body = await req.json();
 
-    // Enforce max 4 images
     if (body.images && Array.isArray(body.images) && body.images.length > 4) {
       return NextResponse.json(
-        { message: "Cannot exceed 4 images per property specification." },
+        { message: "Cannot exceed 4 images per property." },
         { status: 400 }
       );
     }
@@ -116,7 +112,6 @@ export async function PUT(req: NextRequest, { params }: RouteParams) {
   }
 }
 
-// DELETE /api/properties/[id] - Delete property (Ownership check)
 export async function DELETE(req: NextRequest, { params }: RouteParams) {
   try {
     const session = await auth();
@@ -138,7 +133,6 @@ export async function DELETE(req: NextRequest, { params }: RouteParams) {
       );
     }
 
-    // Ownership Enforcement
     const isOwner = property.owner.toString() === session.user.id;
     const isAdmin = (session.user as any).role === "admin";
 

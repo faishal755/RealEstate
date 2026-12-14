@@ -4,7 +4,6 @@ import { checkRateLimit } from "./lib/rateLimit";
 export function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
-  // Rate Limiting on API routes
   if (pathname.startsWith("/api/")) {
     const ip =
       req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
@@ -14,15 +13,13 @@ export function middleware(req: NextRequest) {
     const isAuthRoute = pathname.startsWith("/api/auth/");
     const isAppointmentRoute = pathname.startsWith("/api/appointments");
 
-    // Differentiated rate limits
-    let maxAllowed = 120; // 120 req/min for general APIs
+    let maxAllowed = 120;
     let bucket = "api";
 
     if (isAuthRoute) {
-      maxAllowed = 30; // 30 req/min for auth
+      maxAllowed = 30;
       bucket = "auth";
     } else if (isAppointmentRoute) {
-      // Generous limit for GET (dashboard loads) vs POST/PATCH
       maxAllowed = req.method === "GET" ? 80 : 20;
       bucket = req.method === "GET" ? "appointments-read" : "appointments-write";
     }

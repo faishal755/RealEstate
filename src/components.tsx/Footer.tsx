@@ -6,7 +6,6 @@ export default function Footer() {
   return (
     <footer className="bg-slate-950 text-slate-400 border-t border-slate-900 pt-16 pb-12 mt-auto">
       <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-10">
-        {/* Brand */}
         <div className="space-y-4 md:col-span-1">
           <Link href="/" className="flex items-center gap-2.5">
             <div className="w-9 h-9 rounded-xl bg-green-800 flex items-center justify-center text-white font-bold">
@@ -22,7 +21,6 @@ export default function Footer() {
           </p>
         </div>
 
-        {/* Quick Links */}
         <div className="space-y-3">
           <h4 className="text-xs font-bold uppercase tracking-wider text-white">
             Explore
@@ -51,7 +49,6 @@ export default function Footer() {
           </ul>
         </div>
 
-        {/* Features & Dashboard */}
         <div className="space-y-3">
           <h4 className="text-xs font-bold uppercase tracking-wider text-white">
             Platform
@@ -90,7 +87,6 @@ export default function Footer() {
           </ul>
         </div>
 
-        {/* Contact info */}
         <div className="space-y-3">
           <h4 className="text-xs font-bold uppercase tracking-wider text-white">
             Support

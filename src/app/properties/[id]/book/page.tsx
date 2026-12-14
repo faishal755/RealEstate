@@ -22,7 +22,6 @@ import {
   User,
 } from "lucide-react";
 
-// Dynamically import Leaflet PropertyMap to prevent SSR issues
 const PropertyMap = dynamic(() => import("@/components.tsx/PropertyMap"), {
   ssr: false,
   loading: () => (
@@ -46,7 +45,6 @@ function BookViewingContent() {
   const [property, setProperty] = useState<any>(null);
   const [loadingProperty, setLoadingProperty] = useState(true);
 
-  // Form states (Guest & Auth)
   const [guestName, setGuestName] = useState("");
   const [guestEmail, setGuestEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -66,7 +64,6 @@ function BookViewingContent() {
     setMinDateString(tomorrow.toISOString().split("T")[0]);
   }, []);
 
-  // Autofill if session exists
   useEffect(() => {
     if (session?.user) {
       if (session.user.name && !guestName) setGuestName(session.user.name);
@@ -150,7 +147,6 @@ function BookViewingContent() {
     <div className="w-full min-h-screen bg-slate-50 flex flex-col">
       <Nav />
       <main className="flex-1 max-w-6xl mx-auto px-4 sm:px-6 w-full pt-28 pb-16">
-        {/* SUCCESS CONFIRMATION STATE */}
         {isSuccess ? (
           <div className="max-w-xl mx-auto bg-white rounded-3xl border border-slate-200 p-8 sm:p-10 text-center shadow-lg">
             <div className="w-16 h-16 rounded-3xl bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto mb-4">
@@ -184,7 +180,6 @@ function BookViewingContent() {
         ) : (
           <div className="space-y-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-              {/* PROPERTY SUMMARY BANNER */}
               <div className="lg:col-span-5 bg-white rounded-3xl border border-slate-200 p-6 shadow-sm h-fit space-y-4">
                 <span className="text-[11px] font-bold uppercase tracking-wider text-green-700 bg-green-50 px-2.5 py-1 rounded-md">
                   Selected Property
@@ -227,7 +222,6 @@ function BookViewingContent() {
                 </div>
               </div>
 
-              {/* BOOKING FORM (Supports both Logged-in & Guest Viewers) */}
               <div className="lg:col-span-7 bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm">
                 <div className="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div>
@@ -256,7 +250,6 @@ function BookViewingContent() {
                 )}
 
                 <form onSubmit={handleSubmit} className="space-y-5">
-                  {/* Logged in indicator OR Guest input fields */}
                   {session?.user ? (
                     <div className="p-3.5 rounded-2xl bg-green-50 border border-green-200 flex items-center justify-between">
                       <div className="flex items-center gap-3">
@@ -311,7 +304,6 @@ function BookViewingContent() {
                     </div>
                   )}
 
-                  {/* CONTACT PHONE NUMBER */}
                   <div>
                     <label className="text-xs font-semibold text-slate-700 block mb-1">
                       Contact Mobile Number *
@@ -329,7 +321,6 @@ function BookViewingContent() {
                     </div>
                   </div>
 
-                  {/* VISIT DATE SELECTOR */}
                   <div>
                     <label className="text-xs font-semibold text-slate-700 block mb-1.5">
                       Select Visit Date *
@@ -347,7 +338,6 @@ function BookViewingContent() {
                     </div>
                   </div>
 
-                  {/* TIME SLOTS */}
                   <div>
                     <label className="text-xs font-semibold text-slate-700 block mb-1.5">
                       Preferred Time Slot *
@@ -378,7 +368,6 @@ function BookViewingContent() {
                     </div>
                   </div>
 
-                  {/* NOTES TEXTAREA */}
                   <div>
                     <label className="text-xs font-semibold text-slate-700 block mb-1.5">
                       Notes / Questions for the Owner (Optional)
@@ -392,7 +381,6 @@ function BookViewingContent() {
                     />
                   </div>
 
-                  {/* SUBMIT BUTTON */}
                   <button
                     type="submit"
                     disabled={submitting}
@@ -411,7 +399,6 @@ function BookViewingContent() {
               </div>
             </div>
 
-            {/* INTEGRATED LEAFLET MAP SECTION FOR LOCATION ACCESS */}
             {property && (
               <div className="mt-8">
                 <PropertyMap
@@ -428,7 +415,6 @@ function BookViewingContent() {
         )}
       </main>
 
-      {/* Auth Modal for Unauthenticated Users */}
       <AuthModel open={authOpen} onClose={() => setAuthOpen(false)} />
       <Footer />
     </div>

@@ -40,7 +40,6 @@ export default function Nav() {
   const [profileOpen, setProfileOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
-  // Sync NextAuth session with Redux store
   useEffect(() => {
     if (session?.user) {
       dispatch(
@@ -73,7 +72,6 @@ export default function Nav() {
          rounded-2xl bg-white backdrop-blur-md text-black border border-slate-800 shadow-xl py-3 px-5"
       >
         <div className="flex items-center justify-between">
-          {/* Brand Logo */}
           <Link href="/" className="flex items-center gap-2.5 group">
             <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-green-800 to-green-700 flex items-center justify-center shadow-md shadow-green-500/20 group-hover:scale-105 transition-transform">
               <Building2 className="w-5 h-5 text-white" />
@@ -88,7 +86,6 @@ export default function Nav() {
             </div>
           </Link>
 
-          {/* Desktop Navigation Links */}
           <div className="hidden md:flex items-center gap-8">
             {NAV_ITEMS.map((item) => {
               const active = pathname === item.href;
@@ -123,9 +120,7 @@ export default function Nav() {
             )}
           </div>
 
-          {/* Right Action Buttons */}
           <div className="flex items-center gap-3">
-            {/* Post Property Button */}
             <Link
               href="/properties/new"
               className="hidden sm:flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-green-600 hover:bg-green-500 text-white text-xs font-semibold shadow-sm transition"
@@ -134,7 +129,6 @@ export default function Nav() {
               List Property
             </Link>
 
-            {/* User Profile or Sign In */}
             {!currentUser ? (
               <button
                 onClick={() => setAuthOpen(true)}
@@ -159,7 +153,6 @@ export default function Nav() {
                   <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
                 </button>
 
-                {/* Profile Dropdown */}
                 <AnimatePresence>
                   {profileOpen && (
                     <motion.div
@@ -231,7 +224,6 @@ export default function Nav() {
               </div>
             )}
 
-            {/* Mobile Menu Toggle */}
             <button
               onClick={() => setMenuOpen((m) => !m)}
               className="p-1.5 rounded-xl bg-green-600 text-slate-300 hover:text-white md:hidden"
@@ -242,7 +234,6 @@ export default function Nav() {
         </div>
       </motion.nav>
 
-      {/* Mobile Menu Overlay */}
       <AnimatePresence>
         {menuOpen && (
           <>
@@ -291,7 +282,6 @@ export default function Nav() {
         )}
       </AnimatePresence>
 
-      {/* Auth Modal */}
       <AuthModel open={authOpen} onClose={() => setAuthOpen(false)} />
     </>
   );

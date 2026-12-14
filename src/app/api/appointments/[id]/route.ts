@@ -9,7 +9,6 @@ interface RouteParams {
   params: Promise<{ id: string }>;
 }
 
-// PATCH /api/appointments/[id] - Update status (confirm or cancel)
 export async function PATCH(req: NextRequest, { params }: RouteParams) {
   try {
     const session = await auth();
@@ -48,9 +47,6 @@ export async function PATCH(req: NextRequest, { params }: RouteParams) {
     const isOwner = propertyOwnerId === session.user.id;
     const isAdmin = (session.user as any).role === "admin";
 
-    // Permission rules:
-    // - Booker can only cancel ("cancelled")
-    // - Owner or Admin can confirm or cancel
     if (!isBooker && !isOwner && !isAdmin) {
       return NextResponse.json(
         { message: "Forbidden: You do not have permission to manage this appointment." },
@@ -80,7 +76,6 @@ export async function PATCH(req: NextRequest, { params }: RouteParams) {
   }
 }
 
-// GET /api/appointments/[id] - Fetch single appointment
 export async function GET(req: NextRequest, { params }: RouteParams) {
   try {
     const { id } = await params;

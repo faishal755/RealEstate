@@ -52,9 +52,6 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Role-listingType compatibility enforcement:
-    // - Sale: buyer & seller
-    // - Rent: tenant & landlord
     if (property.listingType === "sale" && !["buyer", "seller"].includes(partyRole)) {
       return NextResponse.json(
         { message: "For properties on sale, role must be 'buyer' or 'seller'." },
@@ -69,7 +66,6 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // If paying as seller or landlord, verify user is indeed the owner or admin
     const isOwner = property.owner?._id?.toString() === session.user.id || property.owner?.toString() === session.user.id;
     const isAdmin = (session.user as any)?.role === "admin";
 
@@ -80,7 +76,6 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Check if user already completed this payment
     const existingPayment = await Payment.findOne({
       property: property._id,
       user: session.user.id,
@@ -99,15 +94,12 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Calculate platform fee:
-    // - Sale: 1% from both buyer and seller
-    // - Rent: 10% from both tenant and landlord
     const { feePercentage, feeAmount } = calculatePlatformFee(
       property.price,
       property.listingType
     );
 
-    // Razorpay requires amount in smallest currency unit (paise)
+    // razorpay expects amount in paise
     const amountInPaise = Math.round(feeAmount * 100);
     const receipt = `rcpt_${Date.now()}_${Math.floor(1000 + Math.random() * 9000)}`;
 
@@ -120,7 +112,6 @@ export async function POST(req: NextRequest) {
     let orderCurrency = "INR";
 
     if (isDemoMode) {
-      // Demo / Sandbox mode when API keys are not yet configured
       orderId = `order_mock_${Date.now()}_${Math.floor(1000 + Math.random() * 9000)}`;
     } else {
       const razorpay = getRazorpayInstance();
@@ -141,7 +132,6 @@ export async function POST(req: NextRequest) {
       orderCurrency = razorpayOrder.currency;
     }
 
-    // Create pending Payment record in DB
     const newPayment = await Payment.create({
       user: session.user.id,
       property: property._id,

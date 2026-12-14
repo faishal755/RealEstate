@@ -9,7 +9,6 @@ export async function GET(req: NextRequest) {
     let userId: string | null = null;
     let userEmail: string | null = null;
 
-    // 1. Try NextAuth session
     const session = await auth();
     if (session?.user?.id) {
       userId = session.user.id;
@@ -17,7 +16,6 @@ export async function GET(req: NextRequest) {
       userEmail = session.user.email;
     }
 
-    // 2. Try Authorization: Bearer <token> fallback
     const authHeader = req.headers.get("authorization");
     if (!userId && !userEmail && authHeader && authHeader.startsWith("Bearer ")) {
       const token = authHeader.split(" ")[1];
@@ -26,7 +24,6 @@ export async function GET(req: NextRequest) {
         userId = decoded.id || decoded.sub;
         userEmail = decoded.email;
       } catch (err) {
-        // Token invalid
       }
     }
 

@@ -69,11 +69,9 @@ export default function PublicHome() {
 
   return (
     <div className="w-full min-h-screen bg-slate-50 flex flex-col">
-      {/* HERO SECTION - RECREATED SAME AS ss.png */}
       <section className="pt-24 sm:pt-28 pb-10 sm:pb-14 px-3 sm:px-6 lg:px-8 max-w-[1400px] mx-auto w-full">
         <div className="relative w-full rounded-[28px] sm:rounded-[36px] overflow-hidden bg-[#0c1e17] min-h-[580px] lg:min-h-[640px] shadow-2xl flex flex-col justify-center border border-emerald-950/40">
           
-          {/* Villa Background Image */}
           <div
             className="absolute inset-0 w-full h-full bg-no-repeat bg-right bg-cover pointer-events-none"
             style={{
@@ -83,21 +81,17 @@ export default function PublicHome() {
             }}
           />
 
-          {/* Smooth Dark Gradient Overlay for left readability */}
           <div className="absolute inset-0 bg-gradient-to-r from-[#0c1e17] via-[#0c1e17]/95 via-35% lg:via-[#0c1e17]/85 lg:via-48% to-transparent pointer-events-none" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#0c1e17] via-transparent to-transparent lg:hidden pointer-events-none" />
 
-          {/* Foreground Hero Content */}
           <div className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 pt-10 pb-6 sm:pt-14 sm:pb-8 lg:py-16">
             <div className="max-w-xl">
               
-              {/* Badge: SMARTER PROPERTY DISCOVERY */}
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/15 text-white/90 text-[11px] font-semibold tracking-[0.18em] uppercase mb-7 backdrop-blur-md">
                 <Sparkles className="w-3.5 h-3.5 text-green-500" />
                 <span>Smarter Property Discovery</span>
               </div>
 
-              {/* Headline */}
               <h1
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                 className="text-4xl sm:text-5xl lg:text-[62px] font-normal text-white leading-[1.08] tracking-tight mb-5"
@@ -107,13 +101,11 @@ export default function PublicHome() {
                 <span className="italic font-light">next address.</span>
               </h1>
 
-              {/* Subtitle */}
               <p className="text-white/70 text-xs sm:text-sm lg:text-[15px] leading-relaxed max-w-md mb-8">
                 Search verified homes across India with live market data, clear
                 insights, and AI recommendations built around your life
               </p>
 
-              {/* SEARCH BOX: Location Pill */}
               <form
                 onSubmit={handleSearch}
                 className="bg-white rounded-full p-2 pl-5 sm:pl-6 shadow-2xl flex items-center justify-between gap-3 max-w-[490px] mb-4 border border-white/20"
@@ -143,7 +135,6 @@ export default function PublicHome() {
                 </button>
               </form>
 
-              {/* Popular Tags */}
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-white/50 mb-9">
                 <span className="font-normal text-white/50">Popular:</span>
                 {["Mumbai", "Bengaluru", "Delhi NCR", "Pune"].map((c) => (
@@ -158,7 +149,6 @@ export default function PublicHome() {
                 ))}
               </div>
 
-              {/* Action Buttons: Ask RealEstate AI | List your property */}
               <div className="flex flex-wrap items-center gap-3">
                 <Link
                   href="/ai-hub"
@@ -181,7 +171,6 @@ export default function PublicHome() {
             </div>
           </div>
 
-          {/* Interactive Play Button (clickable tour trigger) */}
           <div className="hidden lg:block absolute left-[56%] top-[38%] -translate-x-1/2 -translate-y-1/2 z-20">
             <Link
               href="/properties"
@@ -192,7 +181,6 @@ export default function PublicHome() {
             </Link>
           </div>
 
-          {/* Interactive 'Fresh This Week' Badge (Clickable link to /properties?fresh=true) */}
           <div className="relative z-20 px-6 sm:px-10 pb-10 sm:pb-12 lg:static lg:p-0">
             <Link
               href="/properties?fresh=true"
@@ -226,7 +214,6 @@ export default function PublicHome() {
         </div>
       </section>
 
-      {/* CORE HIGHLIGHTS / VALUE PROPOSITION */}
       <section className="py-16 px-6 max-w-7xl mx-auto w-full">
         <div className="text-center max-w-2xl mx-auto mb-12">
           <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
@@ -279,7 +266,6 @@ export default function PublicHome() {
         </div>
       </section>
 
-      {/* CTA SECTION FOR SELLERS / OWNERS */}
       <section className="px-6 pb-20 max-w-7xl mx-auto w-full">
         <div className="rounded-3xl bg-gradient-to-r from-green-800 to-green-300 text-white p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-8 shadow-xl">
           <div className="max-w-xl space-y-3">

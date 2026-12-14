@@ -22,7 +22,6 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // PDF Specification: Maximum 4 images per property
     if (files.length > 4) {
       return NextResponse.json(
         { message: "You can upload a maximum of 4 images per property." },
@@ -33,7 +32,6 @@ export async function POST(req: NextRequest) {
     const uploadedUrls: string[] = [];
 
     for (const file of files) {
-      // Validate file type
       if (!file.type.startsWith("image/")) {
         return NextResponse.json(
           { message: `Invalid file type: ${file.name}. Only images are allowed.` },
@@ -41,7 +39,6 @@ export async function POST(req: NextRequest) {
         );
       }
 
-      // 5MB per image limit
       if (file.size > 5 * 1024 * 1024) {
         return NextResponse.json(
           { message: `File ${file.name} exceeds 5MB limit.` },
